@@ -56,3 +56,6 @@ Full tables: `notes/search_eval.md` and `notes/chunking_compare.md`.
 | Fixed 400 words | 39 | 17 / 21 / 22 | 2000 |
 
 Structure chunks match the best hit rate with about 1/6 of the text, and each chunk has one page, type and label, so sources are exact. Fixed 200-word chunks miss T06 (Mr. X's Table A.1.1) and T15. Fixed 400 only ties because 5 chunks of 400 words cover a large part of the 48-page book.
+
+## Rerun with Mr. X's 4 questions added (8 Dec, 26 in-book questions)
+Hybrid: top 1 19/26, top 3 25/26, **top 5 26/26 (100%)**. Mr. X's new questions: T28 (Table A.1.1) rank 1, T29 (Figure 7.1.1) rank 1, T30 (house-price example) rank 3, T31 (Table 3.5.1) rank 2. The gate limits 0.70 / 9.0 still let every in-book question through.
