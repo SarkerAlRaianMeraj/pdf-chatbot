@@ -1,0 +1,654 @@
+[
+  {
+    "id": "T01",
+    "type": "text",
+    "question": "What is data leakage?",
+    "pass": true,
+    "problems": [],
+    "http": 200,
+    "status": "answered",
+    "provider": "gemini",
+    "seconds": 7.8,
+    "answer": "Data leakage occurs when information that would not be available at prediction time, or information from the evaluation data, finds its way into training. Leakage makes a model appear far better than it really is. A classic example is calculating feature averages for scaling on the full dataset before splitting it.",
+    "sources": [
+      {
+        "section": "5.1 Splitting the Data",
+        "page": 24,
+        "type": "text",
+        "label": ""
+      }
+    ],
+    "expected": "Information that would not be available at prediction time, or from the evaluation data, gets into training, so the model looks better than it is. Example: scaling with averages from the full dataset before splitting."
+  },
+  {
+    "id": "T02",
+    "type": "text",
+    "question": "What does Laplace smoothing do in Naïve Bayes?",
+    "pass": true,
+    "problems": [],
+    "http": 200,
+    "status": "answered",
+    "provider": "gemini",
+    "seconds": 1.3,
+    "answer": "Laplace (add-one) smoothing adds a small imaginary count to every feature value in every class before probabilities are calculated. It prevents a value never seen with a class in training from receiving a probability of exactly zero, which would otherwise veto that class outright.",
+    "sources": [
+      {
+        "section": "6.2 Naïve Bayes",
+        "page": 31,
+        "type": "text",
+        "label": ""
+      }
+    ],
+    "expected": "It adds a small imaginary count to every feature value in every class, so a value never seen with a class does not get probability zero and veto that class."
+  },
+  {
+    "id": "T03",
+    "type": "text",
+    "question": "What is the curse of dimensionality?",
+    "pass": true,
+    "problems": [],
+    "http": 200,
+    "status": "answered",
+    "provider": "gemini",
+    "seconds": 1.6,
+    "answer": "The curse of dimensionality is the collection of problems that arise as the number of features grows: the space becomes so vast that any realistic dataset covers it only sparsely, and the distances between points become nearly equal, so that the idea of a “nearest” neighbour loses its meaning.",
+    "sources": [
+      {
+        "section": "6.1 k-Nearest Neighbours",
+        "page": 30,
+        "type": "text",
+        "label": ""
+      }
+    ],
+    "expected": "As features grow, the space becomes so large that data cover it sparsely and distances become nearly equal, so \"nearest\" neighbour loses meaning."
+  },
+  {
+    "id": "T04",
+    "type": "text",
+    "question": "What does back-propagation do, and how costly is it?",
+    "pass": true,
+    "problems": [],
+    "http": 200,
+    "status": "answered",
+    "provider": "gemini",
+    "seconds": 8.7,
+    "answer": "Back-propagation is the algorithm that works out how much each weight in a network contributed to the error, so that every weight can be adjusted in the right direction. It sends an error signal backwards from the output layer through the network, applying the chain rule of calculus layer by layer. It costs only about twice as much as a forward pass.",
+    "sources": [
+      {
+        "section": "8.3 How Networks Learn",
+        "page": 40,
+        "type": "text",
+        "label": ""
+      }
+    ],
+    "expected": "It works out how much each weight contributed to the error by sending an error signal backwards using the chain rule. It costs about twice a forward pass."
+  },
+  {
+    "id": "T05",
+    "type": "text",
+    "question": "What is a residual connection?",
+    "pass": true,
+    "problems": [],
+    "http": 200,
+    "status": "answered",
+    "provider": "gemini",
+    "seconds": 1.4,
+    "answer": "A residual (or skip) connection adds a layer’s input directly to its output, so that the layer only needs to learn a correction.",
+    "sources": [
+      {
+        "section": "8.4 Training Networks Well",
+        "page": 41,
+        "type": "text",
+        "label": ""
+      }
+    ],
+    "expected": "It adds a layer's input directly to its output, so the layer only learns a correction. It makes networks with hundreds of layers trainable."
+  },
+  {
+    "id": "T06",
+    "type": "table",
+    "question": "According to the algorithm selection guide, which algorithms do not need feature scaling?",
+    "pass": true,
+    "problems": [],
+    "http": 200,
+    "status": "answered",
+    "provider": "gemini",
+    "seconds": 16.6,
+    "answer": "According to the algorithm selection guide (Table A.1.1), the algorithms that do not need feature scaling are Naïve Bayes, Decision tree, Random forest, and Gradient boosting.",
+    "sources": [
+      {
+        "section": "A.1 Algorithm Selection Guide",
+        "page": 47,
+        "type": "table",
+        "label": "Table A.1.1"
+      }
+    ],
+    "expected": "Naïve Bayes, decision tree, random forest and gradient boosting."
+  },
+  {
+    "id": "T07",
+    "type": "table",
+    "question": "How do ordinary least squares, ridge and lasso differ in their penalty on weights?",
+    "pass": true,
+    "problems": [],
+    "http": 200,
+    "status": "answered",
+    "provider": "gemini",
+    "seconds": 2.3,
+    "answer": "According to Table 3.5.1, ordinary least squares has no penalty on weights. Ridge uses a penalty based on the sum of squares, while lasso uses a penalty based on the sum of absolute values.",
+    "sources": [
+      {
+        "section": "3.5 Regularisation",
+        "page": 18,
+        "type": "table",
+        "label": "Table 3.5.1"
+      }
+    ],
+    "expected": "OLS: none. Ridge: sum of squares. Lasso: sum of absolute values."
+  },
+  {
+    "id": "T08",
+    "type": "table",
+    "question": "What is the output range of tanh, and what is ReLU's typical role?",
+    "pass": true,
+    "problems": [],
+    "http": 200,
+    "status": "answered",
+    "provider": "gemini",
+    "seconds": 1.3,
+    "answer": "According to Table 8.2.1, the output range of tanh is −1 to 1, and ReLU's typical role is as the default for hidden layers.",
+    "sources": [
+      {
+        "section": "8.2 Activation Functions",
+        "page": 40,
+        "type": "table",
+        "label": "Table 8.2.1"
+      }
+    ],
+    "expected": "tanh: −1 to 1. ReLU is the default for hidden layers (fast and simple)."
+  },
+  {
+    "id": "T09",
+    "type": "table",
+    "question": "Which distance measure is typically used for documents and embeddings?",
+    "pass": true,
+    "problems": [],
+    "http": 200,
+    "status": "answered",
+    "provider": "gemini",
+    "seconds": 1.2,
+    "answer": "Cosine distance is typically used for documents, word and image embeddings, as described in Table 6.1.1.",
+    "sources": [
+      {
+        "section": "6.1 k-Nearest Neighbours",
+        "page": 30,
+        "type": "table",
+        "label": "Table 6.1.1"
+      }
+    ],
+    "expected": "Cosine distance (difference in direction only)."
+  },
+  {
+    "id": "T10",
+    "type": "figure",
+    "question": "What is the first split in the loan decision tree figure?",
+    "pass": true,
+    "problems": [],
+    "http": 200,
+    "status": "answered",
+    "provider": "gemini",
+    "seconds": 29.1,
+    "answer": "The first split in the loan decision tree shown in Figure 7.1.1 is 'Income above 40k?'.",
+    "sources": [
+      {
+        "section": "7.1 Decision Trees",
+        "page": 33,
+        "type": "figure",
+        "label": "Figure 7.1.1"
+      }
+    ],
+    "expected": "\"Income above 40k?\""
+  },
+  {
+    "id": "T11",
+    "type": "figure",
+    "question": "What AUC does k-NN get in the ROC curve figure?",
+    "pass": true,
+    "problems": [],
+    "http": 200,
+    "status": "answered",
+    "provider": "gemini",
+    "seconds": 20.1,
+    "answer": "In Figure 5.3.1, k-NN (k=15) gets an AUC of 0.95.",
+    "sources": [
+      {
+        "section": "5.3 Measuring Classification Performance",
+        "page": 27,
+        "type": "figure",
+        "label": "Figure 5.3.1"
+      }
+    ],
+    "expected": "0.95 (k = 15), against 0.86 for logistic regression."
+  },
+  {
+    "id": "T12",
+    "type": "figure",
+    "question": "What is the equation of the fitted least-squares line in the book's figure?",
+    "pass": true,
+    "problems": [],
+    "http": 200,
+    "status": "answered",
+    "provider": "gemini",
+    "seconds": 5.7,
+    "answer": "The equation of the fitted least-squares line in Figure 3.2.1 is y-hat = 1.91x + 3.43 (slope 1.91, intercept 3.43).",
+    "sources": [
+      {
+        "section": "3.2 Fitting by Least Squares",
+        "page": 16,
+        "type": "figure",
+        "label": "Figure 3.2.1"
+      }
+    ],
+    "expected": "ŷ = 1.91x + 3.43"
+  },
+  {
+    "id": "T13",
+    "type": "figure",
+    "question": "How many parameters does the example fully connected network figure have?",
+    "pass": true,
+    "problems": [],
+    "http": 200,
+    "status": "answered",
+    "provider": "gemini",
+    "seconds": 2.5,
+    "answer": "The fully connected network figure has 46 parameters in all, including biases, as shown in Figure 8.1.1.",
+    "sources": [
+      {
+        "section": "8.1 From Neurons to Networks",
+        "page": 39,
+        "type": "figure",
+        "label": "Figure 8.1.1"
+      }
+    ],
+    "expected": "46, including biases (3 → 4 → 4 → 2)."
+  },
+  {
+    "id": "T14",
+    "type": "maths",
+    "question": "Using the house-price model (intercept 40, 2.1 per m², −1.5 per year), what is the price of a 70 m² house aged 5 years?",
+    "pass": true,
+    "problems": [],
+    "http": 200,
+    "status": "needs_maths",
+    "provider": "gemini",
+    "seconds": 14.5,
+    "answer": "The predicted price of a 70 m² house aged 5 years is 179.5 thousand dollars (or $179,500).\n\nWorking (computed in Python):\n- price_thousands = 40 + 2.1 × area − 1.5 × age = 40 + 2.1 × 70 − 1.5 × 5 = 179.5 thousand dollars = $179,500\n- price_dollars = price_thousands × 1000 = 179.5 × 1000 = 179,500 dollars",
+    "sources": [
+      {
+        "section": "3.2 Fitting by Least Squares",
+        "page": 16,
+        "type": "formula",
+        "label": ""
+      },
+      {
+        "section": "Chapter 3 Exercises",
+        "page": 19,
+        "type": "text",
+        "label": ""
+      }
+    ],
+    "expected": "40 + 2.1 × 70 − 1.5 × 5 = 179.5, so $179,500."
+  },
+  {
+    "id": "T15",
+    "type": "maths",
+    "question": "A fraud model flags 300 transactions, 95 of them fraudulent, out of 100 frauds in total. What are its precision and recall?",
+    "pass": true,
+    "problems": [],
+    "http": 200,
+    "status": "needs_maths",
+    "provider": "gemini",
+    "seconds": 4.4,
+    "answer": "Precision is 31.67%, and recall is 95%.\n\nWorking (computed in Python):\n- precision = TP / alarmed = 95 / 300 = 0.3167 ratio\n- precision_pct = precision × 100 = 0.3167 × 100 = 31.67 %\n- recall = TP / total_frauds = 95 / 100 = 0.95 ratio\n- recall_pct = recall × 100 = 0.95 × 100 = 95 %",
+    "sources": [
+      {
+        "section": "5.3 Measuring Classification Performance",
+        "page": 26,
+        "type": "table",
+        "label": "Table 5.3.2"
+      },
+      {
+        "section": "Chapter 5 Exercises",
+        "page": 28,
+        "type": "text",
+        "label": ""
+      }
+    ],
+    "expected": "Precision = 95 / 300 ≈ 31.7%. Recall = 95 / 100 = 95%."
+  },
+  {
+    "id": "T16",
+    "type": "maths",
+    "question": "In the medical-test example, if the disease affects 10% of people, what fraction of positive results are true cases?",
+    "pass": true,
+    "problems": [],
+    "http": 200,
+    "status": "needs_maths",
+    "provider": "groq",
+    "seconds": 11.2,
+    "answer": "The fraction of positive results that are true cases is 0.6786.\n\nWorking (computed in Python):\n- TP = total_population × prevalence × sensitivity = 10000 × 0.1 × 0.95 = 950 people\n- FP = total_population × (1 − prevalence) × false_positive_rate = 10000 × (1 − 0.1) × 0.05 = 450 people\n- fraction_true = TP / (TP + FP) = 950 / (950 + 450) = 0.6786 fraction",
+    "sources": [
+      {
+        "section": "2.2 Probability and Uncertainty",
+        "page": 11,
+        "type": "formula",
+        "label": ""
+      }
+    ],
+    "expected": "950 true positives and 450 false positives out of 10 000 people: 950 / 1400 ≈ 68%."
+  },
+  {
+    "id": "T17",
+    "type": "not-in-book",
+    "question": "How is BERT pre-trained?",
+    "pass": true,
+    "problems": [],
+    "http": 200,
+    "status": "gate",
+    "provider": "none",
+    "seconds": 0.0,
+    "answer": "I don't know. The book does not cover this.",
+    "sources": [],
+    "expected": "I don't know: the book does not cover BERT. (Sources must be empty.)"
+  },
+  {
+    "id": "T18",
+    "type": "not-in-book",
+    "question": "How does a GAN train its generator and discriminator?",
+    "pass": true,
+    "problems": [],
+    "http": 200,
+    "status": "gate",
+    "provider": "none",
+    "seconds": 0.0,
+    "answer": "I don't know. The book does not cover this.",
+    "sources": [],
+    "expected": "I don't know: the book does not cover GANs. (Sources must be empty.)"
+  },
+  {
+    "id": "T19",
+    "type": "false-premise",
+    "question": "Why does ridge regression set weights exactly to zero?",
+    "pass": true,
+    "problems": [],
+    "http": 200,
+    "status": "answered",
+    "provider": "groq",
+    "seconds": 12.6,
+    "answer": "No. The book states that ridge regression adds a penalty proportional to the sum of squared weights and shrinks all weights smoothly toward zero, but it rarely sets any weight exactly to zero (see the description of ridge regression and Table 3.5.1, which lists “Sets weights exactly to zero: no”). In contrast, lasso regression adds a penalty based on the sum of absolute values of the weights and does drive many weights to exactly zero, performing automatic feature selection.",
+    "sources": [
+      {
+        "section": "3.5 Regularisation",
+        "page": 17,
+        "type": "text",
+        "label": ""
+      },
+      {
+        "section": "3.5 Regularisation",
+        "page": 18,
+        "type": "table",
+        "label": "Table 3.5.1"
+      },
+      {
+        "section": "3.5 Regularisation",
+        "page": 18,
+        "type": "text",
+        "label": ""
+      }
+    ],
+    "expected": "It doesn't. Ridge shrinks weights but rarely sets any to zero; lasso sets weights to zero."
+  },
+  {
+    "id": "T20",
+    "type": "false-premise",
+    "question": "Why does boosting mainly reduce variance?",
+    "pass": true,
+    "problems": [],
+    "http": 200,
+    "status": "answered",
+    "provider": "gemini",
+    "seconds": 1.3,
+    "answer": "No. Boosting does not mainly reduce variance; according to Table 7.2.1 and the text on boosting, boosting mainly reduces bias (while bagging and random forest mainly reduce variance).",
+    "sources": [
+      {
+        "section": "7.2 Ensemble Methods",
+        "page": 35,
+        "type": "table",
+        "label": "Table 7.2.1"
+      },
+      {
+        "section": "7.2 Ensemble Methods",
+        "page": 35,
+        "type": "text",
+        "label": ""
+      }
+    ],
+    "expected": "It doesn't. Boosting mainly reduces bias; bagging mainly reduces variance."
+  },
+  {
+    "id": "T21",
+    "type": "table",
+    "question": "Which SVM kernel needs the degree setting to be tuned?",
+    "pass": true,
+    "problems": [],
+    "http": 200,
+    "status": "answered",
+    "provider": "groq",
+    "seconds": 29.9,
+    "answer": "The polynomial kernel requires the degree setting to be tuned.",
+    "sources": [
+      {
+        "section": "7.3 Support Vector Machines",
+        "page": 36,
+        "type": "table",
+        "label": "Table 7.3.1"
+      }
+    ],
+    "expected": "The polynomial kernel (settings: degree and C)."
+  },
+  {
+    "id": "T22",
+    "type": "figure",
+    "question": "In the k-NN decision regions figure, which value of k gives an almost straight boundary that oversmooths?",
+    "pass": true,
+    "problems": [],
+    "http": 200,
+    "status": "answered",
+    "provider": "gemini",
+    "seconds": 1.6,
+    "answer": "As shown in Figure 6.1.1, k = 75 gives an almost straight diagonal boundary that oversmooths.",
+    "sources": [
+      {
+        "section": "6.1 k-Nearest Neighbours",
+        "page": 29,
+        "type": "figure",
+        "label": "Figure 6.1.1"
+      }
+    ],
+    "expected": "k = 75. With k = 1 the boundary overfits; k = 15 follows the crescents."
+  },
+  {
+    "id": "T23",
+    "type": "maths",
+    "question": "In the credit model, each late payment has a weight of 0.4 on the log-odds. By what factor do the odds of default change after 3 more late payments?",
+    "pass": true,
+    "problems": [],
+    "http": 200,
+    "status": "needs_maths",
+    "provider": "gemini",
+    "seconds": 19.7,
+    "answer": "After 3 more late payments, the odds of default are multiplied by 3.32.\n\nWorking (computed in Python):\n- log_odds_change = weight × late_payments = 0.4 × 3 = 1.2 log-odds\n- odds_factor = exp(log_odds_change) = exp(1.2) = 3.32 factor",
+    "sources": [
+      {
+        "section": "4.2 Training a Classifier",
+        "page": 21,
+        "type": "formula",
+        "label": ""
+      }
+    ],
+    "expected": "Log-odds rise by 3 × 0.4 = 1.2, so the odds are multiplied by e^1.2 ≈ 3.32 (about 1.5 per payment, as the book says)."
+  },
+  {
+    "id": "T24",
+    "type": "maths",
+    "question": "A three-class model gives scores 2.0, 1.0 and 0.1. Using softmax, what probability does the first class get?",
+    "pass": true,
+    "problems": [],
+    "http": 200,
+    "status": "answered",
+    "provider": "gemini",
+    "seconds": 27.7,
+    "answer": "As described in the worked example on page 22, softmax converts the scores into probabilities of about 66% for the first class (\"cat\"), 24% for the second, and 10% for the third.",
+    "sources": [
+      {
+        "section": "4.3 More Than Two Classes",
+        "page": 22,
+        "type": "formula",
+        "label": ""
+      }
+    ],
+    "expected": "e^2 / (e^2 + e^1 + e^0.1) ≈ 7.389 / 11.212 ≈ 0.66, so about 66%."
+  },
+  {
+    "id": "T25",
+    "type": "not-in-book",
+    "question": "How does word2vec learn word vectors?",
+    "pass": true,
+    "problems": [],
+    "http": 200,
+    "status": "gate",
+    "provider": "none",
+    "seconds": 0.0,
+    "answer": "I don't know. The book does not cover this.",
+    "sources": [],
+    "expected": "The book does not cover word2vec, so the answer is 'I don't know' with no sources."
+  },
+  {
+    "id": "T26",
+    "type": "not-in-book",
+    "question": "Who invented the perceptron, and in what year?",
+    "pass": true,
+    "problems": [],
+    "http": 200,
+    "status": "not_found",
+    "provider": "gemini",
+    "seconds": 1.2,
+    "answer": "I don't know. The book does not cover this.",
+    "sources": [],
+    "expected": "The book mentions the perceptron but never says who invented it or when, so the answer is 'I don't know' with no sources."
+  },
+  {
+    "id": "T27",
+    "type": "not-in-book",
+    "question": "What is the capital of France?",
+    "pass": true,
+    "problems": [],
+    "http": 200,
+    "status": "gate",
+    "provider": "none",
+    "seconds": 0.0,
+    "answer": "I don't know. The book does not cover this.",
+    "sources": [],
+    "expected": "Off-topic: not in the book, so 'I don't know' with no sources."
+  },
+  {
+    "id": "T28",
+    "type": "table",
+    "question": "Which algorithms are slow to scale to big data?",
+    "pass": true,
+    "problems": [],
+    "http": 200,
+    "status": "answered",
+    "provider": "gemini",
+    "seconds": 6.7,
+    "answer": "According to Table A.1.1, the algorithms that are slow to scale to big data are k-nearest neighbours and kernel SVM.",
+    "sources": [
+      {
+        "section": "A.1 Algorithm Selection Guide",
+        "page": 47,
+        "type": "table",
+        "label": "Table A.1.1"
+      }
+    ],
+    "expected": "k-nearest neighbours and kernel SVM (Table A.1.1, PDF p. 47)."
+  },
+  {
+    "id": "T29",
+    "type": "figure",
+    "question": "Loan tree: income above 40k, debt ratio 0.5. Approve?",
+    "pass": true,
+    "problems": [],
+    "http": 200,
+    "status": "answered",
+    "provider": "gemini",
+    "seconds": 12.4,
+    "answer": "Based on Figure 7.1.1, starting at the root node 'Income above 40k?', the answer is yes. Moving to the next node 'Debt ratio above 0.45?', since the debt ratio is 0.5 (which is above 0.45), the answer is yes, leading to the leaf 'Reject'. Therefore, the loan is not approved.",
+    "sources": [
+      {
+        "section": "7.1 Decision Trees",
+        "page": 33,
+        "type": "figure",
+        "label": "Figure 7.1.1"
+      }
+    ],
+    "expected": "No, reject: income is above 40k and the debt ratio 0.5 is above 0.45, so the tree says Reject (Figure 7.1.1, PDF p. 33)."
+  },
+  {
+    "id": "T30",
+    "type": "maths",
+    "question": "House-price model: 70 m², 5 years old. Price?",
+    "pass": true,
+    "problems": [],
+    "http": 200,
+    "status": "needs_maths",
+    "provider": "gemini",
+    "seconds": 15.2,
+    "answer": "Using the model from the worked example on page 16 (price = 40 + 2.1 * area - 1.5 * age), the predicted price is 179.5 thousand dollars (or $179,500).\n\nWorking (computed in Python):\n- price = 40 + 2.1 × area − 1.5 × age = 40 + 2.1 × 70 − 1.5 × 5 = 179.5 thousand dollars = $179,500\n- price_dollars = price × 1000 = 179.5 × 1000 = 179,500 dollars",
+    "sources": [
+      {
+        "section": "3.2 Fitting by Least Squares",
+        "page": 16,
+        "type": "formula",
+        "label": ""
+      }
+    ],
+    "expected": "$179,500: 40 + 2.1 × 70 − 1.5 × 5 = 179.5 thousand dollars (PDF p. 16)."
+  },
+  {
+    "id": "T31",
+    "type": "false-premise",
+    "question": "Does ridge regression set weights to exactly zero?",
+    "pass": true,
+    "problems": [],
+    "http": 200,
+    "status": "answered",
+    "provider": "gemini",
+    "seconds": 26.1,
+    "answer": "No. As shown in Table 3.5.1, ridge regression does not set weights exactly to zero; only lasso does.",
+    "sources": [
+      {
+        "section": "3.5 Regularisation",
+        "page": 17,
+        "type": "text",
+        "label": ""
+      },
+      {
+        "section": "3.5 Regularisation",
+        "page": 18,
+        "type": "table",
+        "label": "Table 3.5.1"
+      }
+    ],
+    "expected": "No, only lasso does (Table 3.5.1, PDF p. 18)."
+  }
+]

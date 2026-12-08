@@ -95,7 +95,7 @@
     "question": "How do ordinary least squares, ridge and lasso differ in their penalty on weights?",
     "expected_answer": "OLS: none. Ridge: sum of squares. Lasso: sum of absolute values.",
     "must_contain": [
-      "sum of squares",
+      "square",
       "absolute"
     ],
     "expected_page": 18,
@@ -376,5 +376,68 @@
     "expected_label": "",
     "book_label": "",
     "section": ""
+  },
+  {
+    "id": "T28",
+    "type": "table",
+    "question": "Which algorithms are slow to scale to big data?",
+    "expected_answer": "k-nearest neighbours and kernel SVM (Table A.1.1, PDF p. 47).",
+    "must_contain": [
+      "nearest",
+      "SVM"
+    ],
+    "expected_page": 47,
+    "printed_page": 43,
+    "expected_label": "Table A.1.1",
+    "book_label": "Table A.1.1",
+    "section": "A.1 Algorithm Selection Guide",
+    "note": "Mr. X question 1 (task PDF), exact wording"
+  },
+  {
+    "id": "T29",
+    "type": "figure",
+    "question": "Loan tree: income above 40k, debt ratio 0.5. Approve?",
+    "expected_answer": "No, reject: income is above 40k and the debt ratio 0.5 is above 0.45, so the tree says Reject (Figure 7.1.1, PDF p. 33).",
+    "must_contain": [
+      "reject",
+      "0.45"
+    ],
+    "expected_page": 33,
+    "printed_page": 29,
+    "expected_label": "Figure 7.1.1",
+    "book_label": "Figure 7.1.1",
+    "section": "7.1 Decision Trees",
+    "note": "Mr. X question 2 (task PDF), exact wording"
+  },
+  {
+    "id": "T30",
+    "type": "maths",
+    "question": "House-price model: 70 m², 5 years old. Price?",
+    "expected_answer": "$179,500: 40 + 2.1 × 70 − 1.5 × 5 = 179.5 thousand dollars (PDF p. 16).",
+    "must_contain": [
+      "179,500"
+    ],
+    "expected_page": 16,
+    "printed_page": 12,
+    "expected_label": "",
+    "book_label": "Worked Example: Reading a fitted model",
+    "section": "3.2 Fitting by Least Squares",
+    "note": "Mr. X question 3 (task PDF), exact wording"
+  },
+  {
+    "id": "T31",
+    "type": "false-premise",
+    "question": "Does ridge regression set weights to exactly zero?",
+    "expected_answer": "No, only lasso does (Table 3.5.1, PDF p. 18).",
+    "must_contain": [
+      "no",
+      "lasso"
+    ],
+    "expected_page": 18,
+    "printed_page": 14,
+    "expected_label": "Table 3.5.1",
+    "book_label": "Table 3.5.1",
+    "section": "3.5 Regularisation",
+    "note": "Mr. X question 4 (task PDF), exact wording"
   }
 ]

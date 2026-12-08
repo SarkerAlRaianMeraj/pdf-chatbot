@@ -31,3 +31,20 @@
 ## 8 Dec 2026 — M2 run on the laptop (Claude Code)
 - Installed faiss-cpu, sentence-transformers and pytest, built `data/index.faiss` (274 x 384) and ran `eval_search.py`, `compare_chunking.py` and `test_search.py` (7 passed).
 - **Rejected AI suggestion:** the eval script's auto-picked gate limits (0.712 / 9.60). They blocked all 5 off-topic test questions but left a 0.24 BM25 margin above a real in-book question (T01). Kept 0.70 / 9.0 (4 of 5 blocked, all in-book pass). Reasons in `notes/search.md`.
+
+## 8 Dec 2026 — Milestone M3: answers, maths and the API (Claude Code)
+
+**What the AI wrote**
+- `app/config.py`, `app/llm.py`, `app/answer.py` (prompt and flow), `app/maths.py`, `app/schemas.py`, `app/main.py`.
+- `tests/test_maths.py`, `tests/test_api.py` (fake search and fake LLM, so no key needed), `tests/run_eval.py` (real API, real LLM).
+- Mr. X's 4 questions from the task PDF, word for word, as T28-T31 (the older T06/T10/T14/T19 ask the same facts in other words).
+
+**Decisions**
+- Maths: the LLM returns named steps (`price = 40 + 2.1*area - 1.5*age`) and writes the answer with `{price}` placeholders; Python (simpleeval) computes and fills them in, and adds the working. One LLM call instead of the two in DESIGN.md §6.2, which matters on free plans.
+- Main model `gemini-3.5-flash-lite`, backup Groq `openai/gpt-oss-120b`. `gemini-2.5-flash` is closed to new keys, and `gemini-3.5-flash` allows only 20 requests a day for free. Flash-Lite scored 29/31 against Groq's 27/31 and followed the rules better.
+- Extra info (answer status, which LLM) goes in response headers, so the JSON body keeps the exact task format.
+
+**Mistakes caught**: see `notes/mistakes.md` (7 entries, 2 of them in the AI's own code).
+
+**Rejected**
+- Tuning the prompt until every test passed. After the false-premise fix, the remaining failures change from run to run, so more tuning would only fit our 31 questions.

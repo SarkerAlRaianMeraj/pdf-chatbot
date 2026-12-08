@@ -21,6 +21,7 @@ from dataclasses import dataclass, field
 import numpy as np
 from rank_bm25 import BM25Okapi
 
+from app import config  # noqa: F401  (loads .env, so the limits below can be set there)
 from app import kb
 
 TOP_K = int(os.getenv("SEARCH_TOP_K", "5"))
