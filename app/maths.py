@@ -38,6 +38,8 @@ class MathsResult:
     display: dict = field(default_factory=dict)       # name -> formatted number, e.g. "179,500"
     working: list = field(default_factory=list)       # one line per step
     money: set = field(default_factory=set)           # step names whose unit is dollars ($ is added)
+    steps: list = field(default_factory=list)         # step names, in order
+    finals: list = field(default_factory=list)        # steps no later step uses: the final results
 
 
 def fmt(x):
@@ -101,7 +103,8 @@ def run(inputs, steps):
     if len(steps) > MAX_STEPS:
         raise MathsError("too many calculation steps")
     res = MathsResult()
-    thousands = []    # (working line index, " = $179,500") for steps in thousands of dollars
+    thousands = {}    # step name -> working line index, for steps in thousands of dollars
+    merged = set()    # thousands steps whose "* 1000" step was folded into their line
     for name, value in (inputs or {}).items():
         if not NAME_RE.fullmatch(str(name)):
             raise MathsError(f"bad input name {name!r}")
@@ -112,6 +115,8 @@ def run(inputs, steps):
         name = str(step.get("name") or f"result_{n}")
         expression = clean(step.get("expression", ""))
         unit = str(step.get("unit") or "").strip()
+        if unit.lower() in NO_UNIT:
+            unit = ""          # "0.6786 ratio" and "3.32 factor" read badly: show the number only
         if not NAME_RE.fullmatch(name):
             raise MathsError(f"bad step name {name!r}")
         if not expression or len(expression) > MAX_EXPRESSION_CHARS:
@@ -129,43 +134,80 @@ def run(inputs, steps):
         res.values[name] = value
         res.display[name] = fmt(value)
 
+        money = bool(DOLLARS_RE.fullmatch(unit.lower()))
+        if money:
+            res.money.add(name)
+        converted = CONVERT_RE.fullmatch(expression)
+        source = converted and (converted.group(1) or converted.group(2))
+        if money and source in thousands and source not in merged:
+            # "price_dollars = price * 1000" only changes the unit: add "= $179,500" to the
+            # line of the thousands step instead of a second line that repeats the number.
+            res.working[thousands[source]] += f" = ${res.display[name]}"
+            merged.add(source)
+            continue
+
         shown = pretty(expression)
         filled = pretty(substitute(expression, res.values))
         parts = [f"{name} = {shown}"]
         if filled != shown:
             parts.append(filled)
-        if DOLLARS_RE.fullmatch(unit.lower()):
-            res.money.add(name)
-            shown_value = f"${res.display[name]}"
-        else:
-            shown_value = f"{res.display[name]}{' ' + unit if unit else ''}"
+        parts.append(f"${res.display[name]}" if money else f"{res.display[name]}{' ' + unit if unit else ''}")
         if THOUSAND_DOLLARS_RE.fullmatch(unit.lower()):
-            thousands.append((len(res.working), f" = ${fmt(value * 1000)}"))   # book prices are in thousands
-        parts.append(shown_value)
+            thousands[name] = len(res.working)
         res.working.append(" = ".join(parts))
-    if not res.money:
-        # No step converts to dollars: show the full amount next to the thousands line.
-        # (When a step does convert, showing it twice would only repeat the same number.)
-        for i, extra in thousands:
-            res.working[i] += extra
+    # A thousands step with no "* 1000" step after it still shows the full amount.
+    for name, i in thousands.items():
+        if name not in merged:
+            res.working[i] += f" = ${fmt(res.values[name] * 1000)}"
+    names = [str(st.get("name") or f"result_{n}") for n, st in enumerate(steps, 1)]
+    res.steps = names
+    for k, name in enumerate(names):
+        later = " ".join(str(st.get("expression", "")) for st in steps[k + 1:])
+        if not re.search(r"\b" + re.escape(name) + r"\b", later):
+            res.finals.append(name)
     return res
 
 
 DOLLARS_RE = re.compile(r"(?:us )?dollars?|usd|\$")
+NO_UNIT = {"ratio", "factor", "times", "fraction", "proportion", "probability", "number", "value", "none"}
+# "price * 1000" or "1000 * price": a pure thousands -> dollars conversion.
+CONVERT_RE = re.compile(r"\s*(?:([A-Za-z_]\w*)\s*\*\s*1000|1000\s*\*\s*([A-Za-z_]\w*))\s*")
 THOUSAND_DOLLARS_RE = re.compile(r"thousands? (?:of )?dollars?")
 PLACEHOLDER_RE = re.compile(r"\{([A-Za-z_][A-Za-z0-9_]*)\}")
 # A placeholder with an optional "$" before it and an optional "dollars" after it.
 FILL_RE = re.compile(r"(\$?)\{([A-Za-z_][A-Za-z0-9_]*)\}(\s+(?:US\s+)?dollars?\b)?", re.IGNORECASE)
 
 
+def match_name(name, result):
+    """The computed name a placeholder means, or None if it is unknown or unclear."""
+    if name in result.display:
+        return name
+    key = name.lower().replace("_", "")
+    known = {n: n.lower().replace("_", "") for n in result.display}
+    same = [n for n, k in known.items() if k == key]
+    if len(same) == 1:
+        return same[0]
+    # "precision_value" -> "precision", "fp_count" -> "FP": a computed name plus a word.
+    # Only steps count (not inputs), and only when one fits, so no wrong number is used.
+    fits = [n for n in result.steps if len(known[n]) >= 2 and key.startswith(known[n])]
+    if fits:
+        longest = max(fits, key=lambda n: len(known[n]))
+        if sum(len(known[n]) == len(known[longest]) for n in fits) == 1:
+            return longest
+    return None
+
+
 def fill(text, result):
     """Put computed numbers into the LLM's answer text: '{price}' -> '179.5'.
     Dollar amounts always get one "$": '{price_dollars}', '${price_dollars}' and
     '{price_dollars} dollars' all become '$179,500'.
-    Unknown names are left as they are, so nothing is invented."""
+    A near-miss name is matched to the computed one ('{Precision}', '{precision_value}' ->
+    precision) only when exactly one computed name fits.
+    Other unknown names are left as they are, so nothing is invented."""
     def one(m):
         dollar, name, word = m.groups()
-        if name not in result.display:
+        name = match_name(name, result)
+        if name is None:
             return m.group(0)
         if name in result.money:
             return "$" + result.display[name]

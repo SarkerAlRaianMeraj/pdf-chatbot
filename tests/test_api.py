@@ -75,6 +75,28 @@ def test_maths_is_done_in_python():
     assert body["answer"].startswith("The predicted price is $179,500.")
     assert "40 + 2.1 × 70 − 1.5 × 5 = 179.5 thousand dollars" in body["answer"]
     assert body["sources"][0]["type"] == "formula" and body["sources"][0]["label"] == ""
+    assert "Result:" not in body["answer"]          # the sentence already gives the result
+
+
+def _precision_llm(answer):
+    return FakeLLM({"status": "needs_maths", "answer": answer, "used_chunk_ids": ["ex_reading_a_fitted_model"],
+                    "maths": {"inputs": {"TP": 95, "flagged": 300, "total": 100}, "missing_inputs": [],
+                              "steps": [{"name": "precision", "expression": "TP / flagged"},
+                                        {"name": "recall", "expression": "TP / total"}]}})
+
+
+def test_answer_without_results_gets_a_result_line():
+    with client_with(llm=_precision_llm("Precision is TP / flagged and recall is TP / total.")) as c:
+        body = c.post("/ask", json={"question": "Precision and recall?"}).json()
+    assert body["answer"].startswith("Precision is TP / flagged and recall is TP / total.\n\n"
+                                     "Result: precision = 0.3167, recall = 0.95")
+
+
+def test_unknown_placeholder_never_shows_a_gap():
+    with client_with(llm=_precision_llm("Precision is {prec_pct} and recall is {recall}.")) as c:
+        body = c.post("/ask", json={"question": "Precision and recall?"}).json()
+    assert "?" not in body["answer"] and "{" not in body["answer"]
+    assert body["answer"].startswith("Result: precision = 0.3167, recall = 0.95")
 
 
 def test_missing_input_is_asked_for():

@@ -44,7 +44,7 @@
 - Main model `gemini-3.5-flash-lite`, backup Groq `openai/gpt-oss-120b`. `gemini-2.5-flash` is closed to new keys, and `gemini-3.5-flash` allows only 20 requests a day for free. Flash-Lite scored 29/31 against Groq's 27/31 and followed the rules better.
 - Extra info (answer status, which LLM) goes in response headers, so the JSON body keeps the exact task format.
 
-**Mistakes caught**: see `notes/mistakes.md` (7 entries, 2 of them in the AI's own code).
+**Mistakes caught**: see `notes/mistakes.md` (8 entries, 3 of them in the AI's own code).
 
 **Rejected**
 - Tuning the prompt until every test passed. After the false-premise fix, the remaining failures change from run to run, so more tuning would only fit our 31 questions.

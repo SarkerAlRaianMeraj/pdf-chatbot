@@ -12,9 +12,10 @@ def test_house_price_mr_x():
                    {"name": "price_dollars", "expression": "price * 1000", "unit": "dollars"}])
     assert r.values["price"] == pytest.approx(179.5)
     assert r.display["price_dollars"] == "179,500"
-    # A later step converts to dollars, so the thousands line does not repeat "$179,500".
-    assert r.working == ["price = 40 + 2.1 × area − 1.5 × age = 40 + 2.1 × 70 − 1.5 × 5 = 179.5 thousand dollars",
-                         "price_dollars = price × 1000 = 179.5 × 1000 = $179,500"]
+    # The "* 1000" step only changes the unit, so it is folded into one line (like the task's example).
+    assert r.working == ["price = 40 + 2.1 × area − 1.5 × age = 40 + 2.1 × 70 − 1.5 × 5 "
+                         "= 179.5 thousand dollars = $179,500"]
+    assert r.values["price_dollars"] == pytest.approx(179500)
     # Dollar amounts get exactly one "$", however the LLM wrote it.
     assert maths.fill("The price is ${price_dollars}.", r) == "The price is $179,500."
     assert maths.fill("The price is {price_dollars}.", r) == "The price is $179,500."
@@ -92,3 +93,27 @@ def test_small_intermediate_values_keep_their_digits():
     # Bug found by the eval (T16): 0.1 * 0.95 was shown as "0.1" instead of 0.095.
     r = maths.run({"prev": 0.1, "sens": 0.95}, [{"name": "tp", "expression": "prev*sens"}])
     assert r.working[0].endswith("= 0.095")
+
+
+def test_meaningless_units_are_hidden():
+    r = maths.run({"z": 1.2}, [{"name": "odds_factor", "expression": "exp(z)", "unit": "factor"},
+                               {"name": "pct", "expression": "odds_factor * 100", "unit": "%"}])
+    assert r.working[0] == "odds_factor = exp(z) = exp(1.2) = 3.32"
+    assert r.working[1].endswith("= 332.01 %")
+
+
+def test_finals_are_the_last_results():
+    r = maths.run({"TP": 95, "flagged": 300, "total": 100},
+                  [{"name": "FP", "expression": "flagged - TP"},
+                   {"name": "precision", "expression": "TP / (TP + FP)"},
+                   {"name": "recall", "expression": "TP / total"}])
+    assert r.finals == ["precision", "recall"]
+
+
+def test_near_miss_placeholder_names():
+    r = maths.run({"TP": 95, "flagged": 300, "total": 100},
+                  [{"name": "precision", "expression": "TP / flagged"},
+                   {"name": "recall", "expression": "TP / total"}])
+    assert maths.fill("{Precision} and {recall_value}", r) == "0.3167 and 0.95"
+    assert maths.fill("{f1_score}", r) == "{f1_score}"          # unknown: never guessed
+    assert maths.match_name("TP_value", r) is None                # inputs are not guessed either

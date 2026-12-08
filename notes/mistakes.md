@@ -35,6 +35,12 @@ Each entry: what went wrong, why, and what we changed. All found on 8 Dec 2026 w
 ## 7. The same question does not always get the same answer
 - Even with temperature 0, two runs of the same 4 trick questions gave different results: T19 once cited only the text page and not Table 3.5.1, and T31 once left out lasso. Each passed in the other run.
 - So any single score has some noise (about ±1 to 2 questions out of 31). We report the score of one full final run and say this openly.
+- Fix for T31 (9 Dec): rule 3 now says the answer *must* name the alternative when a comparison table gives one. Run 6 named lasso.
+
+## 8. Maths answer with gaps: "precision is ? and recall is ?" (LLM + my code, T15)
+- **What happened:** the numbers were right in the working, but the answer sentence showed "?" where the results should be. In another run the sentence gave no result at all ("precision is 95 / (95 + 205)").
+- **Why:** the LLM writes `{name}` blanks for Python to fill. It named a blank differently from its own calculation step (the same idea under another name), and my code put "?" in any blank it could not match. The test still passed, because the grader also reads the working.
+- **Fix:** a blank like `{Precision}` or `{precision_value}` is matched to the step `precision`, but only when exactly one step fits, so a wrong number is never used. If a blank is still unknown, the answer shows only the computed results ("Result: precision = 0.3167, recall = 0.95"). If the sentence gives no result, that line is added. Unit tests cover all three.
 
 ## Not mistakes: grader too strict (T03, T07)
 - "distance" vs "distances", and "sum of squares" vs "sum of squared weights". The answers were right; `run_eval.py` matched whole words only. Words now match at the start of a word, and T07 checks "square" instead of "sum of squares".

@@ -14,37 +14,37 @@
 
 | ID | Type | Result | Status | LLM | Seconds | Problems |
 |---|---|---|---|---|---|---|
-| T01 | text | pass | answered | gemini | 1.7 |  |
-| T02 | text | pass | answered | gemini | 10.4 |  |
-| T03 | text | pass | answered | gemini | 5.8 |  |
-| T04 | text | pass | answered | gemini | 8.2 |  |
-| T05 | text | pass | answered | gemini | 1.5 |  |
-| T06 | table | pass | answered | gemini | 5.4 |  |
-| T07 | table | pass | answered | gemini | 3.2 |  |
+| T01 | text | pass | answered | gemini | 9.8 |  |
+| T02 | text | pass | answered | gemini | 7.0 |  |
+| T03 | text | pass | answered | gemini | 1.4 |  |
+| T04 | text | pass | answered | gemini | 1.1 |  |
+| T05 | text | pass | answered | gemini | 6.6 |  |
+| T06 | table | pass | answered | gemini | 1.4 |  |
+| T07 | table | pass | answered | gemini | 10.3 |  |
 | T08 | table | pass | answered | gemini | 0.9 |  |
-| T09 | table | pass | answered | gemini | 9.5 |  |
-| T10 | figure | pass | answered | gemini | 6.3 |  |
-| T11 | figure | pass | answered | gemini | 11.8 |  |
-| T12 | figure | pass | answered | gemini | 11.1 |  |
-| T13 | figure | pass | answered | gemini | 5.3 |  |
-| T14 | maths | pass | needs_maths | gemini | 3.2 |  |
-| T15 | maths | pass | needs_maths | gemini | 1.3 |  |
-| T16 | maths | pass | needs_maths | gemini | 8.2 |  |
+| T09 | table | pass | answered | gemini | 2.0 |  |
+| T10 | figure | pass | answered | gemini | 5.1 |  |
+| T11 | figure | pass | answered | gemini | 1.3 |  |
+| T12 | figure | pass | answered | gemini | 1.6 |  |
+| T13 | figure | pass | answered | gemini | 14.6 |  |
+| T14 | maths | pass | needs_maths | gemini | 7.6 |  |
+| T15 | maths | pass | needs_maths | gemini | 4.3 |  |
+| T16 | maths | pass | needs_maths | gemini | 1.8 |  |
 | T17 | not-in-book | pass | gate | none | 0.0 |  |
 | T18 | not-in-book | pass | gate | none | 0.0 |  |
-| T19 | false-premise | pass | answered | gemini | 9.4 |  |
-| T20 | false-premise | pass | answered | gemini | 8.6 |  |
-| T21 | table | pass | answered | gemini | 7.8 |  |
-| T22 | figure | pass | answered | gemini | 13.4 |  |
-| T23 | maths | pass | needs_maths | gemini | 6.6 |  |
-| T24 | maths | pass | answered | gemini | 1.2 |  |
+| T19 | false-premise | pass | answered | gemini | 0.8 |  |
+| T20 | false-premise | pass | answered | gemini | 3.0 |  |
+| T21 | table | pass | answered | gemini | 6.0 |  |
+| T22 | figure | pass | answered | gemini | 9.8 |  |
+| T23 | maths | pass | needs_maths | gemini | 10.1 |  |
+| T24 | maths | pass | answered | gemini | 11.8 |  |
 | T25 | not-in-book | pass | gate | none | 0.0 |  |
-| T26 | not-in-book | pass | not_found | gemini | 8.3 |  |
+| T26 | not-in-book | pass | not_found | gemini | 7.6 |  |
 | T27 | not-in-book | pass | gate | none | 0.0 |  |
-| T28 | table | pass | answered | gemini | 9.9 |  |
-| T29 | figure | pass | answered | gemini | 8.3 |  |
-| T30 | maths | pass | needs_maths | gemini | 7.8 |  |
-| T31 | false-premise | pass | answered | gemini | 8.3 |  |
+| T28 | table | pass | answered | gemini | 7.5 |  |
+| T29 | figure | pass | answered | gemini | 6.5 |  |
+| T30 | maths | pass | needs_maths | gemini | 9.5 |  |
+| T31 | false-premise | pass | answered | gemini | 5.0 |  |
 
 Full answers and sources: `tests/eval_results.json`.
 
@@ -57,5 +57,6 @@ Full answers and sources: `tests/eval_results.json`.
 | 4 | 8 Dec 2026 | gemini-3.5-flash-lite | 29/31 | same code, Flash-Lite as main |
 | 5 | 8 Dec 2026 | gemini-3.5-flash-lite (+3 by Groq) | **31/31** | prompt: worked-example exercises are answerable, check false premise before not_found; T07 grader fix |
 | 6 | 9 Dec 2026 | gemini-3.5-flash-lite (all 31) | **31/31** | dollar amounts always shown with one "$" and no repeated line in the working; prompt rule 3 now requires naming the alternative (T31 names lasso) |
+| 7 | 9 Dec 2026 | gemini-3.5-flash-lite (all 31) | **31/31** | shorter maths working: the "× 1000" step joins the thousands line (one line, like the task's example); no "factor"/"ratio" units; a "Result:" line when the sentence gives no number. After this run, near-miss placeholder names are matched and an unknown one no longer shows "?"; the 6 maths questions were rerun with that code: 6/6 |
 
 Answers vary a little between runs even at temperature 0 (notes/mistakes.md #7). In repeat runs of the trick questions, T19 and T31 each failed once. So read 31/31 as "about 29 to 31 out of 31", not as a guarantee.

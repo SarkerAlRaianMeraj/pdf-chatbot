@@ -184,8 +184,14 @@ class Answerer:
             return
         out.working = result.working
         filled = maths.fill(text, result)
-        if maths.PLACEHOLDER_RE.search(filled) or not re.search(r"\d", filled):
-            # The LLM used a name we did not compute: say the result plainly instead.
-            last = list(result.display)[-1]
-            filled = maths.PLACEHOLDER_RE.sub("?", filled) + f"\n\nResult: {last} = {result.display[last]}"
+        used = {maths.match_name(n, result) for n in maths.PLACEHOLDER_RE.findall(text)}
+        results = "Result: " + ", ".join(f"{n} = {maths.fill('{' + n + '}', result)}" for n in result.finals)
+        if maths.PLACEHOLDER_RE.search(filled):
+            # The LLM used a name we did not compute: its sentence would show gaps,
+            # so give only the computed results (the working below explains them).
+            log.warning("unknown placeholders in answer: %s", maths.PLACEHOLDER_RE.findall(filled))
+            filled = results
+        elif not used & set(result.finals):
+            # The sentence gives no final result (e.g. "precision is 95 / (95 + 205)"): add them.
+            filled += "\n\n" + results
         out.answer = filled + "\n\n" + working_block(result)
