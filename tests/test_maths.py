@@ -12,9 +12,21 @@ def test_house_price_mr_x():
                    {"name": "price_dollars", "expression": "price * 1000", "unit": "dollars"}])
     assert r.values["price"] == pytest.approx(179.5)
     assert r.display["price_dollars"] == "179,500"
-    assert r.working[0] == ("price = 40 + 2.1 × area − 1.5 × age = 40 + 2.1 × 70 − 1.5 × 5 "
-                            "= 179.5 thousand dollars = $179,500")
+    # A later step converts to dollars, so the thousands line does not repeat "$179,500".
+    assert r.working == ["price = 40 + 2.1 × area − 1.5 × age = 40 + 2.1 × 70 − 1.5 × 5 = 179.5 thousand dollars",
+                         "price_dollars = price × 1000 = 179.5 × 1000 = $179,500"]
+    # Dollar amounts get exactly one "$", however the LLM wrote it.
     assert maths.fill("The price is ${price_dollars}.", r) == "The price is $179,500."
+    assert maths.fill("The price is {price_dollars}.", r) == "The price is $179,500."
+    assert maths.fill("The price is {price_dollars} dollars.", r) == "The price is $179,500."
+    assert maths.fill("{price} thousand dollars", r) == "179.5 thousand dollars"
+
+
+def test_thousands_only_still_shows_full_amount():
+    r = maths.run({"area": 70, "age": 5},
+                  [{"name": "price", "expression": "40 + 2.1*area - 1.5*age", "unit": "thousand dollars"}])
+    assert r.working[0].endswith("= 179.5 thousand dollars = $179,500")
+    assert maths.fill("{price} thousand dollars", r) == "179.5 thousand dollars"
 
 
 def test_sigmoid():

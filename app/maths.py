@@ -37,6 +37,7 @@ class MathsResult:
     values: dict = field(default_factory=dict)        # name -> number (inputs and results)
     display: dict = field(default_factory=dict)       # name -> formatted number, e.g. "179,500"
     working: list = field(default_factory=list)       # one line per step
+    money: set = field(default_factory=set)           # step names whose unit is dollars ($ is added)
 
 
 def fmt(x):
@@ -100,6 +101,7 @@ def run(inputs, steps):
     if len(steps) > MAX_STEPS:
         raise MathsError("too many calculation steps")
     res = MathsResult()
+    thousands = []    # (working line index, " = $179,500") for steps in thousands of dollars
     for name, value in (inputs or {}).items():
         if not NAME_RE.fullmatch(str(name)):
             raise MathsError(f"bad input name {name!r}")
@@ -132,18 +134,40 @@ def run(inputs, steps):
         parts = [f"{name} = {shown}"]
         if filled != shown:
             parts.append(filled)
-        shown_value = f"{res.display[name]}{' ' + unit if unit else ''}"
-        if re.fullmatch(r"thousands? (?:of )?dollars?", unit.lower()):
-            shown_value += f" = ${fmt(value * 1000)}"     # the book prices houses in thousands
+        if DOLLARS_RE.fullmatch(unit.lower()):
+            res.money.add(name)
+            shown_value = f"${res.display[name]}"
+        else:
+            shown_value = f"{res.display[name]}{' ' + unit if unit else ''}"
+        if THOUSAND_DOLLARS_RE.fullmatch(unit.lower()):
+            thousands.append((len(res.working), f" = ${fmt(value * 1000)}"))   # book prices are in thousands
         parts.append(shown_value)
         res.working.append(" = ".join(parts))
+    if not res.money:
+        # No step converts to dollars: show the full amount next to the thousands line.
+        # (When a step does convert, showing it twice would only repeat the same number.)
+        for i, extra in thousands:
+            res.working[i] += extra
     return res
 
 
+DOLLARS_RE = re.compile(r"(?:us )?dollars?|usd|\$")
+THOUSAND_DOLLARS_RE = re.compile(r"thousands? (?:of )?dollars?")
 PLACEHOLDER_RE = re.compile(r"\{([A-Za-z_][A-Za-z0-9_]*)\}")
+# A placeholder with an optional "$" before it and an optional "dollars" after it.
+FILL_RE = re.compile(r"(\$?)\{([A-Za-z_][A-Za-z0-9_]*)\}(\s+(?:US\s+)?dollars?\b)?", re.IGNORECASE)
 
 
 def fill(text, result):
     """Put computed numbers into the LLM's answer text: '{price}' -> '179.5'.
+    Dollar amounts always get one "$": '{price_dollars}', '${price_dollars}' and
+    '{price_dollars} dollars' all become '$179,500'.
     Unknown names are left as they are, so nothing is invented."""
-    return PLACEHOLDER_RE.sub(lambda m: result.display.get(m.group(1), m.group(0)), text or "")
+    def one(m):
+        dollar, name, word = m.groups()
+        if name not in result.display:
+            return m.group(0)
+        if name in result.money:
+            return "$" + result.display[name]
+        return dollar + result.display[name] + (word or "")
+    return FILL_RE.sub(one, text or "")

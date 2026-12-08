@@ -38,8 +38,10 @@ Rules:
    answerable: use "needs_maths", not "not_found". This holds even when the book lists the question
    as an exercise without its answer: solve it with the method of the book's worked example.
 3. If the question assumes something that the excerpts say is false, do not treat it as not_found.
-   Start the answer with "No", say what the book really says, and if the book names something
-   else that does have that property, name it too (for example "No. Ridge does not; only lasso does.").
+   Start the answer with "No", say what the book really says, and then ALWAYS check the excerpts
+   (especially comparison tables) for something else that does have that property. If one is there,
+   you must name it in the answer (for example "No. Ridge shrinks weights but rarely sets them exactly
+   to zero; lasso is the one that sets some weights exactly to zero.").
 4. If the excerpts answer only part of the question, answer that part and say which part the book does not cover.
 5. Tables: read the rows and columns carefully. Figures: the excerpt describes the figure in words;
    treat that description as the figure. For a decision tree, follow the rules step by step and

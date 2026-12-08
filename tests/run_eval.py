@@ -142,6 +142,10 @@ def report(rows, partial):
         lines.append(f"| {r['id']} | {r['type']} | {'pass' if r['pass'] else '**FAIL**'} | {r['status']} | "
                      f"{r['provider']} | {r['seconds']} | {'; '.join(r['problems'])} |")
     lines += ["", "Full answers and sources: `tests/eval_results.json`."]
+    # Keep the hand-written "## Score history" section from the old report.
+    old = REPORT_PATH.read_text(encoding="utf-8") if REPORT_PATH.exists() else ""
+    if "## Score history" in old:
+        lines += ["", "## Score history" + old.split("## Score history", 1)[1].rstrip()]
     REPORT_PATH.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"\n{total}/{len(rows)} passed. Saved {REPORT_PATH.relative_to(ROOT)} and {RESULTS_PATH.relative_to(ROOT)}")
 
