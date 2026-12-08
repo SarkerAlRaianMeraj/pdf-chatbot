@@ -1,0 +1,22 @@
+{
+  "_about": "Hand fixes, checked against the page images in data/figures/table_*.png. build_kb.py applies these on top of the automatic extraction. Each fix says why it was needed.",
+  "tables": {
+    "Table 4.4.1": {
+      "why": "The row label 'Can create new examples' wraps over two lines and was split into two rows.",
+      "markdown": "|  | Generative | Discriminative |\n|---|---|---|\n| What it learns | how each class produces data | where the class boundary lies |\n| Examples | Naïve Bayes, discriminant analysis | logistic regression, SVM, neural nets |\n| With little data | often better | may overfit |\n| With lots of data | limited by its assumptions | usually more accurate |\n| Can create new examples | yes | no |\n| Missing feature values | handled naturally | need filling in first |"
+    },
+    "Table 5.3.1": {
+      "why": "The confusion matrix has no table rules and a rotated 'Actual' label, so the automatic grid failed. Typed by hand from the page.",
+      "markdown": "| Actual \\ Predicted | Predicted Positive | Predicted Negative |\n|---|---|---|\n| Actual Positive | True positive (TP) | False negative (FN) |\n| Actual Negative | False positive (FP) | True negative (TN) |"
+    },
+    "Table 7.3.1": {
+      "why": "'Radial basis function' wraps and was split into two rows; 'feature interactions' kept a line-break hyphen.",
+      "markdown": "| Kernel | Effect | Settings to tune |\n|---|---|---|\n| Linear | straight boundaries in the original space | C only |\n| Polynomial | boundaries built from feature interactions | degree, C |\n| Radial basis function (RBF) | smooth, flexible, local boundaries | width (gamma), C |"
+    },
+    "Table A.1.1": {
+      "why": "The justified header 'Scales to big data' was split into two columns, and wrapped row labels ('Linear / logistic regression', 'k-nearest neighbours') were split into extra rows.",
+      "markdown": "| Algorithm | Interpretability | Needs scaling | Scales to big data | Best suited for |\n|---|---|---|---|---|\n| Linear / logistic regression | high | yes | yes | baselines, explanation, many sparse features |\n| k-nearest neighbours | medium | yes | slow | small, low-dimensional data |\n| Naïve Bayes | medium | no | yes | text classification |\n| Decision tree | high | no | yes | readable rules, mixed feature types |\n| Random forest | medium | no | yes | robust default for tables |\n| Gradient boosting | low | no | yes | highest accuracy on tables |\n| Kernel SVM | low | yes | slow | medium-sized, high-dimensional data |\n| Neural network | low | yes | yes | images, audio, text, very large data |"
+    }
+  },
+  "text": {}
+}

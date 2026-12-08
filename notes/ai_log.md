@@ -1,0 +1,29 @@
+# AI usage log
+
+## 8 Dec 2026 — Milestone M1: clean knowledge base (Claude, in the project thread)
+
+**What the AI wrote**
+- `ingest/layout.py`, `textclean.py`, `extract_text.py`, `extract_tables.py`, `extract_figures.py`, `build_kb.py`, `check_kb.py`, `review_kb.py`.
+- The 18 figure descriptions in `data/figures.json`. Claude looked at each 200 DPI crop once and wrote down every value it could read (axis ranges, legend entries, tree splits). This replaces the one-time Gemini vision call in DESIGN.md §4.3: same idea (a vision model reads each figure once, the text is saved and committed), and no API key was needed. `checked_by_hand` stays `false` until a person compares each description with its PNG.
+- The 4 hand table fixes in `data/manual_fixes.json`, and the clean one-line forms of the 4 numbered formulas and 3 worked examples.
+
+**Ideas tried and dropped**
+- pdfplumber for tables (DESIGN.md §4.2). On these borderless LaTeX tables it cut words in half ("Are | a (m2)", "Naïve B"). Each cell is its own text line in PyMuPDF, so the grid is rebuilt from line positions instead. pdfplumber is still in requirements in case a later step needs it.
+- A word list built from the raw page text to fix line-break hyphens. It learned fake words like "con" and "trastive" from the split itself, so "contrastive" came out as "con-trastive". Fixed by leaving out the pieces next to a line-break hyphen.
+
+**Mistakes caught**
+- Figure and table sections: LaTeX floats some figures onto the next section's page (Figure 3.4.1 sat under 3.5, Figure 5.3.1 under 5.4). The section now comes from the label number (Figure 3.4.1 → 3.4).
+- Caption cleaning cut "Figure 5.5.1." at the first dot and left "5.1." in the caption.
+- Key Idea boxes have an orange frame, not the blue one, so they were first read as plain paragraphs and cut in half.
+- Definition titles with brackets inside, like "(Gaussian (normal) distribution)", broke the title pattern.
+
+## 8 Dec 2026 — Milestone M2: hybrid search (Claude, in the project thread)
+
+**What the AI wrote**
+- `app/kb.py`, `app/search.py`, `ingest/build_index.py`, `tests/eval_search.py`, `tests/compare_chunking.py`, `tests/test_search.py`, `notes/search.md`.
+- 7 new test questions (T21-T27) in `tests/tests.json`, with answers checked against the chunks.
+
+**Gaps and mistakes caught**
+- The test set had only 3 maths and 2 not-in-book questions; the task asks for at least 4 of each. Added 7 questions.
+- The gate needs scores from the real bge model, which could not be downloaded in Claude's sandbox. The search code and evaluation scripts were tested there with a word-count stand-in model; the real numbers come from running the scripts on the Windows laptop.
+- First version of the chunking comparison only counted hits. Bigger chunks hit "top 5" more easily just because 5 big chunks cover more of the book, so a "words in top 5" column was added to make the comparison fair.

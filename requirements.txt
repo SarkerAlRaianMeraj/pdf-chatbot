@@ -1,0 +1,10 @@
+# Build step (milestone M1)
+pymupdf>=1.24
+pdfplumber==0.11.*
+# Search (milestone M2)
+rank-bm25==0.2.*
+faiss-cpu>=1.8
+sentence-transformers>=3.0   # pulls in PyTorch (CPU version on Windows, about 200 MB)
+numpy>=1.26
+# Tests
+pytest>=8

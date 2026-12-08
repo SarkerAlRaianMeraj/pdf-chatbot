@@ -1,0 +1,380 @@
+[
+  {
+    "id": "T01",
+    "type": "text",
+    "question": "What is data leakage?",
+    "expected_answer": "Information that would not be available at prediction time, or from the evaluation data, gets into training, so the model looks better than it is. Example: scaling with averages from the full dataset before splitting.",
+    "must_contain": [
+      "leakage",
+      "training"
+    ],
+    "expected_page": 24,
+    "printed_page": 20,
+    "expected_label": "",
+    "book_label": "Definition 5.1.2",
+    "section": "5.1 Splitting the Data"
+  },
+  {
+    "id": "T02",
+    "type": "text",
+    "question": "What does Laplace smoothing do in Naïve Bayes?",
+    "expected_answer": "It adds a small imaginary count to every feature value in every class, so a value never seen with a class does not get probability zero and veto that class.",
+    "must_contain": [
+      "zero"
+    ],
+    "expected_page": 31,
+    "printed_page": 27,
+    "expected_label": "",
+    "book_label": "Definition 6.2.2",
+    "section": "6.2 Naïve Bayes"
+  },
+  {
+    "id": "T03",
+    "type": "text",
+    "question": "What is the curse of dimensionality?",
+    "expected_answer": "As features grow, the space becomes so large that data cover it sparsely and distances become nearly equal, so \"nearest\" neighbour loses meaning.",
+    "must_contain": [
+      "distance"
+    ],
+    "expected_page": 30,
+    "printed_page": 26,
+    "expected_label": "",
+    "book_label": "Definition 6.1.2",
+    "section": "6.1 k-Nearest Neighbours"
+  },
+  {
+    "id": "T04",
+    "type": "text",
+    "question": "What does back-propagation do, and how costly is it?",
+    "expected_answer": "It works out how much each weight contributed to the error by sending an error signal backwards using the chain rule. It costs about twice a forward pass.",
+    "must_contain": [
+      "twice",
+      "chain rule"
+    ],
+    "expected_page": 40,
+    "printed_page": 36,
+    "expected_label": "",
+    "book_label": "Definition 8.3.1",
+    "section": "8.3 How Networks Learn"
+  },
+  {
+    "id": "T05",
+    "type": "text",
+    "question": "What is a residual connection?",
+    "expected_answer": "It adds a layer's input directly to its output, so the layer only learns a correction. It makes networks with hundreds of layers trainable.",
+    "must_contain": [
+      "input",
+      "output"
+    ],
+    "expected_page": 41,
+    "printed_page": 37,
+    "expected_label": "",
+    "book_label": "Residual connection",
+    "section": "8.4 Training Networks Well"
+  },
+  {
+    "id": "T06",
+    "type": "table",
+    "question": "According to the algorithm selection guide, which algorithms do not need feature scaling?",
+    "expected_answer": "Naïve Bayes, decision tree, random forest and gradient boosting.",
+    "must_contain": [
+      "Naïve Bayes",
+      "decision tree",
+      "random forest",
+      "gradient boosting"
+    ],
+    "expected_page": 47,
+    "printed_page": 43,
+    "expected_label": "Table A.1.1",
+    "book_label": "Table A.1.1",
+    "section": "A.1 Algorithm Selection Guide"
+  },
+  {
+    "id": "T07",
+    "type": "table",
+    "question": "How do ordinary least squares, ridge and lasso differ in their penalty on weights?",
+    "expected_answer": "OLS: none. Ridge: sum of squares. Lasso: sum of absolute values.",
+    "must_contain": [
+      "sum of squares",
+      "absolute"
+    ],
+    "expected_page": 18,
+    "printed_page": 14,
+    "expected_label": "Table 3.5.1",
+    "book_label": "Table 3.5.1",
+    "section": "3.5 Regularisation"
+  },
+  {
+    "id": "T08",
+    "type": "table",
+    "question": "What is the output range of tanh, and what is ReLU's typical role?",
+    "expected_answer": "tanh: −1 to 1. ReLU is the default for hidden layers (fast and simple).",
+    "must_contain": [
+      "−1 to 1",
+      "hidden"
+    ],
+    "expected_page": 40,
+    "printed_page": 36,
+    "expected_label": "Table 8.2.1",
+    "book_label": "Table 8.2.1",
+    "section": "8.2 Activation Functions"
+  },
+  {
+    "id": "T09",
+    "type": "table",
+    "question": "Which distance measure is typically used for documents and embeddings?",
+    "expected_answer": "Cosine distance (difference in direction only).",
+    "must_contain": [
+      "cosine"
+    ],
+    "expected_page": 30,
+    "printed_page": 26,
+    "expected_label": "Table 6.1.1",
+    "book_label": "Table 6.1.1",
+    "section": "6.1 k-Nearest Neighbours"
+  },
+  {
+    "id": "T10",
+    "type": "figure",
+    "question": "What is the first split in the loan decision tree figure?",
+    "expected_answer": "\"Income above 40k?\"",
+    "must_contain": [
+      "40k"
+    ],
+    "expected_page": 33,
+    "printed_page": 29,
+    "expected_label": "Figure 7.1.1",
+    "book_label": "Figure 7.1.1",
+    "section": "7.1 Decision Trees"
+  },
+  {
+    "id": "T11",
+    "type": "figure",
+    "question": "What AUC does k-NN get in the ROC curve figure?",
+    "expected_answer": "0.95 (k = 15), against 0.86 for logistic regression.",
+    "must_contain": [
+      "0.95"
+    ],
+    "expected_page": 27,
+    "printed_page": 23,
+    "expected_label": "Figure 5.3.1",
+    "book_label": "Figure 5.3.1",
+    "section": "5.3 Measuring Classification Performance"
+  },
+  {
+    "id": "T12",
+    "type": "figure",
+    "question": "What is the equation of the fitted least-squares line in the book's figure?",
+    "expected_answer": "ŷ = 1.91x + 3.43",
+    "must_contain": [
+      "1.91",
+      "3.43"
+    ],
+    "expected_page": 16,
+    "printed_page": 12,
+    "expected_label": "Figure 3.2.1",
+    "book_label": "Figure 3.2.1",
+    "section": "3.2 Fitting by Least Squares"
+  },
+  {
+    "id": "T13",
+    "type": "figure",
+    "question": "How many parameters does the example fully connected network figure have?",
+    "expected_answer": "46, including biases (3 → 4 → 4 → 2).",
+    "must_contain": [
+      "46"
+    ],
+    "expected_page": 39,
+    "printed_page": 35,
+    "expected_label": "Figure 8.1.1",
+    "book_label": "Figure 8.1.1",
+    "section": "8.1 From Neurons to Networks"
+  },
+  {
+    "id": "T14",
+    "type": "maths",
+    "question": "Using the house-price model (intercept 40, 2.1 per m², −1.5 per year), what is the price of a 70 m² house aged 5 years?",
+    "expected_answer": "40 + 2.1 × 70 − 1.5 × 5 = 179.5, so $179,500.",
+    "must_contain": [
+      "179.5"
+    ],
+    "expected_page": 16,
+    "printed_page": 12,
+    "expected_label": "",
+    "book_label": "Worked Example: Reading a fitted model",
+    "section": "3.2 Fitting by Least Squares"
+  },
+  {
+    "id": "T15",
+    "type": "maths",
+    "question": "A fraud model flags 300 transactions, 95 of them fraudulent, out of 100 frauds in total. What are its precision and recall?",
+    "expected_answer": "Precision = 95 / 300 ≈ 31.7%. Recall = 95 / 100 = 95%.",
+    "must_contain": [
+      "31.7",
+      "95"
+    ],
+    "expected_page": 26,
+    "printed_page": 22,
+    "expected_label": "Table 5.3.2",
+    "book_label": "Table 5.3.2 (Exercise 5.1)",
+    "section": "5.3 Measuring Classification Performance"
+  },
+  {
+    "id": "T16",
+    "type": "maths",
+    "question": "In the medical-test example, if the disease affects 10% of people, what fraction of positive results are true cases?",
+    "expected_answer": "950 true positives and 450 false positives out of 10 000 people: 950 / 1400 ≈ 68%.",
+    "must_contain": [
+      "68"
+    ],
+    "expected_page": 11,
+    "printed_page": 7,
+    "expected_label": "",
+    "book_label": "Worked Example: A medical test (Exercise 2.1)",
+    "section": "2.2 Probability and Uncertainty"
+  },
+  {
+    "id": "T17",
+    "type": "not-in-book",
+    "question": "How is BERT pre-trained?",
+    "expected_answer": "I don't know: the book does not cover BERT. (Sources must be empty.)",
+    "must_contain": [],
+    "expected_page": null,
+    "printed_page": null,
+    "expected_label": "",
+    "book_label": "",
+    "section": ""
+  },
+  {
+    "id": "T18",
+    "type": "not-in-book",
+    "question": "How does a GAN train its generator and discriminator?",
+    "expected_answer": "I don't know: the book does not cover GANs. (Sources must be empty.)",
+    "must_contain": [],
+    "expected_page": null,
+    "printed_page": null,
+    "expected_label": "",
+    "book_label": "",
+    "section": ""
+  },
+  {
+    "id": "T19",
+    "type": "false-premise",
+    "question": "Why does ridge regression set weights exactly to zero?",
+    "expected_answer": "It doesn't. Ridge shrinks weights but rarely sets any to zero; lasso sets weights to zero.",
+    "must_contain": [
+      "lasso"
+    ],
+    "expected_page": 18,
+    "printed_page": 14,
+    "expected_label": "Table 3.5.1",
+    "book_label": "Table 3.5.1",
+    "section": "3.5 Regularisation"
+  },
+  {
+    "id": "T20",
+    "type": "false-premise",
+    "question": "Why does boosting mainly reduce variance?",
+    "expected_answer": "It doesn't. Boosting mainly reduces bias; bagging mainly reduces variance.",
+    "must_contain": [
+      "bias"
+    ],
+    "expected_page": 35,
+    "printed_page": 31,
+    "expected_label": "Table 7.2.1",
+    "book_label": "Table 7.2.1",
+    "section": "7.2 Ensemble Methods"
+  },
+  {
+    "id": "T21",
+    "type": "table",
+    "question": "Which SVM kernel needs the degree setting to be tuned?",
+    "expected_answer": "The polynomial kernel (settings: degree and C).",
+    "must_contain": [
+      "polynomial"
+    ],
+    "expected_page": 36,
+    "printed_page": 32,
+    "expected_label": "Table 7.3.1",
+    "book_label": "Table 7.3.1",
+    "section": "7.3 Support Vector Machines"
+  },
+  {
+    "id": "T22",
+    "type": "figure",
+    "question": "In the k-NN decision regions figure, which value of k gives an almost straight boundary that oversmooths?",
+    "expected_answer": "k = 75. With k = 1 the boundary overfits; k = 15 follows the crescents.",
+    "must_contain": [
+      "75"
+    ],
+    "expected_page": 29,
+    "printed_page": 25,
+    "expected_label": "Figure 6.1.1",
+    "book_label": "Figure 6.1.1",
+    "section": "6.1 k-Nearest Neighbours"
+  },
+  {
+    "id": "T23",
+    "type": "maths",
+    "question": "In the credit model, each late payment has a weight of 0.4 on the log-odds. By what factor do the odds of default change after 3 more late payments?",
+    "expected_answer": "Log-odds rise by 3 × 0.4 = 1.2, so the odds are multiplied by e^1.2 ≈ 3.32 (about 1.5 per payment, as the book says).",
+    "must_contain": [
+      "3.3"
+    ],
+    "expected_page": 21,
+    "printed_page": 17,
+    "expected_label": "",
+    "book_label": "Worked Example: Interpreting a credit model",
+    "section": "4.2 Training a Classifier"
+  },
+  {
+    "id": "T24",
+    "type": "maths",
+    "question": "A three-class model gives scores 2.0, 1.0 and 0.1. Using softmax, what probability does the first class get?",
+    "expected_answer": "e^2 / (e^2 + e^1 + e^0.1) ≈ 7.389 / 11.212 ≈ 0.66, so about 66%.",
+    "must_contain": [
+      "66"
+    ],
+    "expected_page": 22,
+    "printed_page": 18,
+    "expected_label": "",
+    "book_label": "Worked Example: From scores to probabilities",
+    "section": "4.3 More Than Two Classes"
+  },
+  {
+    "id": "T25",
+    "type": "not-in-book",
+    "question": "How does word2vec learn word vectors?",
+    "expected_answer": "The book does not cover word2vec, so the answer is 'I don't know' with no sources.",
+    "must_contain": [],
+    "expected_page": null,
+    "printed_page": null,
+    "expected_label": "",
+    "book_label": "",
+    "section": ""
+  },
+  {
+    "id": "T26",
+    "type": "not-in-book",
+    "question": "Who invented the perceptron, and in what year?",
+    "expected_answer": "The book mentions the perceptron but never says who invented it or when, so the answer is 'I don't know' with no sources.",
+    "must_contain": [],
+    "expected_page": null,
+    "printed_page": null,
+    "expected_label": "",
+    "book_label": "",
+    "section": ""
+  },
+  {
+    "id": "T27",
+    "type": "not-in-book",
+    "question": "What is the capital of France?",
+    "expected_answer": "Off-topic: not in the book, so 'I don't know' with no sources.",
+    "must_contain": [],
+    "expected_page": null,
+    "printed_page": null,
+    "expected_label": "",
+    "book_label": "",
+    "section": ""
+  }
+]
