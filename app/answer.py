@@ -129,7 +129,18 @@ def strip_ids(text, hits):
 
 
 def working_block(result):
-    return "Working (computed in Python):\n" + "\n".join(f"- {line}" for line in result.working)
+    """All steps in one sentence: the answer is a JSON string, where a line break would show as \\n."""
+    return "Working (computed in Python): " + "; ".join(result.working) + "."
+
+
+def one_paragraph(*parts):
+    """Join sentences with spaces, no line breaks; each part ends with a full stop."""
+    out = []
+    for p in parts:
+        p = re.sub(r"\s+", " ", p or "").strip()
+        if p:
+            out.append(p if p[-1] in ".!?" else p + ".")
+    return " ".join(out)
 
 
 class Answerer:
@@ -157,7 +168,7 @@ class Answerer:
         elif status == "needs_maths":
             self._maths(out, text, reply.get("maths") or {}, sources, hits)
         else:
-            out.status, out.answer, out.sources = "answered", text, sources
+            out.status, out.answer, out.sources = "answered", one_paragraph(text), sources
 
         if out.status != "not_found" and not out.sources:
             # The LLM answered but named no valid chunk: cite the best search hit.
@@ -171,8 +182,8 @@ class Answerer:
         out.status, out.sources = "needs_maths", sources
         missing = [str(x) for x in (m.get("missing_inputs") or []) if str(x).strip()]
         if missing:
-            out.answer = maths.PLACEHOLDER_RE.sub("?", text) + \
-                f"\n\nTo calculate this I need: {', '.join(missing)}. Please add it to the question."
+            out.answer = one_paragraph(maths.PLACEHOLDER_RE.sub("?", text),
+                                       f"To calculate this I need: {', '.join(missing)}. Please add it to the question.")
             return
         try:
             result = maths.run(m.get("inputs") or {}, m.get("steps") or [])
@@ -193,5 +204,5 @@ class Answerer:
             filled = results
         elif not used & set(result.finals):
             # The sentence gives no final result (e.g. "precision is 95 / (95 + 205)"): add them.
-            filled += "\n\n" + results
-        out.answer = filled + "\n\n" + working_block(result)
+            filled = one_paragraph(filled, results)
+        out.answer = one_paragraph(filled, working_block(result))
