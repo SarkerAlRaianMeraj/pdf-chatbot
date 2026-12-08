@@ -11,8 +11,8 @@ Steps for one question (DESIGN.md section 5):
    the best keyword score is low, the book probably does not cover the
    question, so we answer "I don't know" without calling the LLM.
 
-The two limits for step 5 were picked with tests/eval_search.py (see
-notes/search_eval.md). They can be changed in .env without touching code.
+The two limits for step 5 were checked with tests/eval_search.py (see
+notes/search.md, "Results"). They can be changed in .env without touching code.
 """
 import os
 import re
@@ -26,7 +26,7 @@ from app import kb
 TOP_K = int(os.getenv("SEARCH_TOP_K", "5"))
 CANDIDATES = 20          # how many each search method hands to the fusion step
 RRF_K = 60               # the usual RRF constant; it stops one list from dominating
-# Confidence gate limits (tuned on tests.json; see notes/search_eval.md).
+# Confidence gate limits (checked on tests.json; why these values: notes/search.md).
 MIN_DENSE = float(os.getenv("SEARCH_MIN_DENSE", "0.70"))
 MIN_BM25 = float(os.getenv("SEARCH_MIN_BM25", "9.0"))
 

@@ -27,3 +27,32 @@ With chunks of ~47 words (median), 5 chunks is about 300-350 words of context: e
 
 ## BM25 alone (measured 8 Dec, before the embedding model was run)
 Right chunk in top 1 for 18/22 in-book questions, top 3 for 20/22, top 5 for 22/22. The slowest finds were T15 (fraud precision/recall -> Table 5.3.2, rank 4) and T21 (SVM kernel degree -> Table 7.3.1, rank 4).
+
+## Results with the real model (measured 8 Dec, Windows laptop)
+Full tables: `notes/search_eval.md` and `notes/chunking_compare.md`.
+
+| Method | top 1 | top 3 | top 5 |
+|---|---|---|---|
+| BM25 | 18/22 | 20/22 | 22/22 |
+| Dense (bge-small) | 17/22 | 21/22 | 22/22 |
+| Hybrid (RRF) | 17/22 | 21/22 | **22/22 (100%)** |
+
+- The M2 exit check (right chunk in the top 5 for at least 90%) is met: 100%. Mr. X's 4 questions (T06, T07, T10, T14) are all rank 1.
+- Hybrid is not better than either method alone on this small set. It is the safest choice: it never drops below the better of the two in top 5, and each method covers the other's weak spot (T21 is BM25 rank 4 but dense rank 1; T08 is dense rank 3 but BM25 rank 1).
+- Slowest find: T15 (fraud precision/recall, Table 5.3.2), hybrid rank 4. It is still inside the top 5, so the LLM sees it.
+
+## Gate limits: why 0.70 and 9.0
+`eval_search.py` suggests MIN_DENSE = 0.712 and MIN_BM25 = 9.60, which would block all 5 not-in-book questions. **We kept 0.70 and 9.0** because the suggestion is fitted to only 5 off-topic questions and leaves almost no safety margin:
+- The lowest in-book BM25 score is 9.84 (T01), only 0.24 above 9.60. A slightly differently worded real question would be blocked, and a wrongly blocked in-book question is worse than an off-topic one reaching the LLM.
+- With 0.70 / 9.0, all 22 in-book questions pass and 4 of 5 not-in-book questions are stopped (T17, T18, T25, T27).
+- T26 ("Who invented the perceptron?") passes on BM25 (9.36). That is expected (see above): the book talks about the perceptron but does not say who invented it, so the LLM prompt must answer "I don't know".
+- These limits are noisy, so we treat the gate as a cheap first filter only. The answer prompt is the real guard.
+
+## Chunk size: structure vs fixed 200 / 400 words
+| Strategy | Chunks | Hybrid top 1 / 3 / 5 | Words the LLM reads (top 5) |
+|---|---|---|---|
+| Structure (ours) | 274 | 17 / 21 / 22 | 342 |
+| Fixed 200 words | 77 | 16 / 19 / 20 | 1000 |
+| Fixed 400 words | 39 | 17 / 21 / 22 | 2000 |
+
+Structure chunks match the best hit rate with about 1/6 of the text, and each chunk has one page, type and label, so sources are exact. Fixed 200-word chunks miss T06 (Mr. X's Table A.1.1) and T15. Fixed 400 only ties because 5 chunks of 400 words cover a large part of the 48-page book.

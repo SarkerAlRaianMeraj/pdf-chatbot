@@ -27,3 +27,7 @@
 - The test set had only 3 maths and 2 not-in-book questions; the task asks for at least 4 of each. Added 7 questions.
 - The gate needs scores from the real bge model, which could not be downloaded in Claude's sandbox. The search code and evaluation scripts were tested there with a word-count stand-in model; the real numbers come from running the scripts on the Windows laptop.
 - First version of the chunking comparison only counted hits. Bigger chunks hit "top 5" more easily just because 5 big chunks cover more of the book, so a "words in top 5" column was added to make the comparison fair.
+
+## 8 Dec 2026 — M2 run on the laptop (Claude Code)
+- Installed faiss-cpu, sentence-transformers and pytest, built `data/index.faiss` (274 x 384) and ran `eval_search.py`, `compare_chunking.py` and `test_search.py` (7 passed).
+- **Rejected AI suggestion:** the eval script's auto-picked gate limits (0.712 / 9.60). They blocked all 5 off-topic test questions but left a 0.24 BM25 margin above a real in-book question (T01). Kept 0.70 / 9.0 (4 of 5 blocked, all in-book pass). Reasons in `notes/search.md`.
