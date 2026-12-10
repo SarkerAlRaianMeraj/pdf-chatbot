@@ -77,6 +77,9 @@ Rules:
    Never write the excerpt IDs (the text inside [ ]) in the answer; refer to "Table 3.5.1",
    "Figure 7.1.1" or "the worked example on page 16" instead.
 9. "used_chunk_ids" lists the IDs (the text inside [ ]) of every excerpt you used, and only those.
+10. Text after "Added note (not printed in the book):" was written by us to help you, not by the book's
+    authors. You may use its facts and numbers, but never quote it, never put it in quotation marks and
+    never say "the book says" about its wording. Do not copy the words "Added note" into the answer.
 
 Return one JSON object only, in this format:
 {"status": "answered" | "not_found" | "needs_maths",

@@ -8,8 +8,8 @@
     "http": 200,
     "status": "answered",
     "provider": "gemini",
-    "seconds": 1.6,
-    "answer": "Data leakage occurs when information that would not be available at prediction time, or information from the evaluation data, finds its way into training. Leakage makes a model appear far better than it really is. A classic example is calculating feature averages for scaling on the full dataset before splitting it.",
+    "seconds": 3.9,
+    "answer": "Data leakage occurs when information that would not be available at prediction time, or information from the evaluation data, finds its way into training. Leakage makes a model appear far better than it really is.",
     "sources": [
       {
         "section": "5.1 Splitting the Data",
@@ -29,7 +29,7 @@
     "http": 200,
     "status": "answered",
     "provider": "gemini",
-    "seconds": 4.1,
+    "seconds": 1.7,
     "answer": "Laplace (add-one) smoothing adds a small imaginary count to every feature value in every class before probabilities are calculated. It prevents a value never seen with a class in training from receiving a probability of exactly zero, which would otherwise veto that class outright.",
     "sources": [
       {
@@ -50,8 +50,8 @@
     "http": 200,
     "status": "answered",
     "provider": "gemini",
-    "seconds": 0.8,
-    "answer": "The curse of dimensionality is the collection of problems that arise as the number of features grows: the space becomes so vast that any realistic dataset covers it only sparsely, and the distances between points become nearly equal, so that the idea of a “nearest” neighbour loses its meaning.",
+    "seconds": 1.9,
+    "answer": "The curse of dimensionality is the collection of problems that arise as the number of features grows: the space becomes so vast that any realistic dataset covers it only sparsely, and the distances between points become nearly equal, so that the idea of a \"nearest\" neighbour loses its meaning.",
     "sources": [
       {
         "section": "6.1 k-Nearest Neighbours",
@@ -71,8 +71,8 @@
     "http": 200,
     "status": "answered",
     "provider": "gemini",
-    "seconds": 0.9,
-    "answer": "Back-propagation is the algorithm that works out how much each weight in a network contributed to the error, so that every weight can be adjusted in the right direction. It sends an error signal backwards from the output layer through the network, applying the chain rule of calculus layer by layer. It costs only about twice as much as a forward pass.",
+    "seconds": 1.3,
+    "answer": "Back-propagation works out how much each weight in a network contributed to the error, so that every weight can be adjusted in the right direction. It sends an error signal backwards from the output layer through the network, applying the chain rule of calculus layer by layer. It costs only about twice as much as a forward pass.",
     "sources": [
       {
         "section": "8.3 How Networks Learn",
@@ -93,7 +93,7 @@
     "status": "answered",
     "provider": "gemini",
     "seconds": 1.1,
-    "answer": "A residual (or skip) connection adds a layer’s input directly to its output, so that the layer only needs to learn a correction. Residual connections make it possible to train networks with hundreds of layers.",
+    "answer": "A residual connection (or skip connection) adds a layer's input directly to its output, so that the layer only needs to learn a correction. Residual connections make it possible to train networks with hundreds of layers.",
     "sources": [
       {
         "section": "8.4 Training Networks Well",
@@ -113,8 +113,8 @@
     "http": 200,
     "status": "answered",
     "provider": "gemini",
-    "seconds": 1.0,
-    "answer": "According to the algorithm selection guide (Table A.1.1), the algorithms that do not need feature scaling are Naïve Bayes, Decision tree, Random forest, and Gradient boosting.",
+    "seconds": 1.5,
+    "answer": "According to Table A.1.1 in the algorithm selection guide, the algorithms that do not need feature scaling are Naïve Bayes, Decision tree, Random forest, and Gradient boosting.",
     "sources": [
       {
         "section": "A.1 Algorithm Selection Guide",
@@ -134,8 +134,8 @@
     "http": 200,
     "status": "answered",
     "provider": "gemini",
-    "seconds": 1.2,
-    "answer": "According to Table 3.5.1, ordinary least squares has no penalty on weights, ridge uses a penalty based on the sum of squares, and lasso uses a penalty based on the sum of absolute values.",
+    "seconds": 1.5,
+    "answer": "According to Table 3.5.1, ordinary least squares has no penalty on weights; ridge uses a penalty based on the sum of squares; and lasso uses a penalty based on the sum of absolute values.",
     "sources": [
       {
         "section": "3.5 Regularisation",
@@ -155,8 +155,8 @@
     "http": 200,
     "status": "answered",
     "provider": "gemini",
-    "seconds": 0.8,
-    "answer": "According to Table 8.2.1, the output range of tanh is -1 to 1. Table 8.2.1 and the text on ReLU state that ReLU's typical role is as the default for hidden layers.",
+    "seconds": 1.3,
+    "answer": "The output range of tanh is -1 to 1, and ReLU's typical role is as the default for hidden layers.",
     "sources": [
       {
         "section": "8.2 Activation Functions",
@@ -182,14 +182,20 @@
     "http": 200,
     "status": "answered",
     "provider": "gemini",
-    "seconds": 2.0,
-    "answer": "The cosine distance is typically used for documents and word and image embeddings.",
+    "seconds": 1.0,
+    "answer": "Cosine distance is typically used for documents, word and image embeddings, as described in Table 6.1.1 and the text on Euclidean, Manhattan and cosine distance.",
     "sources": [
       {
         "section": "6.1 k-Nearest Neighbours",
         "page": 30,
         "type": "table",
         "label": "Table 6.1.1"
+      },
+      {
+        "section": "6.1 k-Nearest Neighbours",
+        "page": 30,
+        "type": "text",
+        "label": ""
       }
     ],
     "expected": "Cosine distance (difference in direction only)."
@@ -203,8 +209,8 @@
     "http": 200,
     "status": "answered",
     "provider": "gemini",
-    "seconds": 1.1,
-    "answer": "According to Figure 7.1.1, the first split (at the root node) asks whether the income is above 40k.",
+    "seconds": 1.5,
+    "answer": "The first split in the loan decision tree (shown in Figure 7.1.1) is 'Income above 40k?'.",
     "sources": [
       {
         "section": "7.1 Decision Trees",
@@ -224,8 +230,8 @@
     "http": 200,
     "status": "answered",
     "provider": "gemini",
-    "seconds": 1.1,
-    "answer": "In Figure 5.3.1, k-NN with k = 15 has an AUC of 0.95.",
+    "seconds": 1.6,
+    "answer": "In Figure 5.3.1, k-NN (k=15) gets an AUC of 0.95.",
     "sources": [
       {
         "section": "5.3 Measuring Classification Performance",
@@ -245,7 +251,7 @@
     "http": 200,
     "status": "answered",
     "provider": "gemini",
-    "seconds": 1.0,
+    "seconds": 1.4,
     "answer": "According to Figure 3.2.1, the equation of the fitted least-squares line is y-hat = 1.91x + 3.43 (with a slope of 1.91 and an intercept of 3.43).",
     "sources": [
       {
@@ -266,8 +272,8 @@
     "http": 200,
     "status": "answered",
     "provider": "gemini",
-    "seconds": 1.1,
-    "answer": "The example fully connected network figure has 46 parameters in all, including biases.",
+    "seconds": 0.9,
+    "answer": "As shown in Figure 8.1.1, the fully connected network has 46 parameters in all, including biases.",
     "sources": [
       {
         "section": "8.1 From Neurons to Networks",
@@ -287,7 +293,7 @@
     "http": 200,
     "status": "needs_maths",
     "provider": "gemini",
-    "seconds": 4.6,
+    "seconds": 1.1,
     "answer": "Using the house-price model, the predicted price is 179.5 thousand dollars, which is $179,500. Working (computed in Python): price_thousands = 40 + 2.1 × area − 1.5 × age = 40 + 2.1 × 70 − 1.5 × 5 = 179.5 thousand dollars = $179,500.",
     "sources": [
       {
@@ -314,8 +320,8 @@
     "http": 200,
     "status": "needs_maths",
     "provider": "gemini",
-    "seconds": 2.7,
-    "answer": "Based on the formulas in Table 5.3.2, precision is TP / (TP + FP) and recall is TP / (TP + FN). With 100 frauds in total and 95 true positives among the 300 flagged transactions, the true positives (TP) equal 95, the false positives (FP) equal 205, and the false negatives (FN) equal 5. The precision is 0.3167 (31.67%) and the recall is 0.95 (95%). Working (computed in Python): tp = true_positive = 95 = 95 transactions; fp = flagged − true_positive = 300 − 95 = 205 transactions; fn = total_frauds − true_positive = 100 − 95 = 5 transactions; precision = tp / (tp + fp) = 95 / (95 + 205) = 0.3167; precision_percent = precision × 100 = 0.3167 × 100 = 31.67 %; recall = tp / total_frauds = 95 / 100 = 0.95; recall_percent = recall × 100 = 0.95 × 100 = 95 %.",
+    "seconds": 1.3,
+    "answer": "Precision is 31.67% (95 of 300 alarms are real) and recall is 95% (95 of 100 frauds caught). Working (computed in Python): precision = TP / flagged = 95 / 300 = 0.3167; precision_pct = precision × 100 = 0.3167 × 100 = 31.67 %; recall = TP / total_frauds = 95 / 100 = 0.95; recall_pct = recall × 100 = 0.95 × 100 = 95 %.",
     "sources": [
       {
         "section": "Chapter 5 Exercises",
@@ -341,8 +347,8 @@
     "http": 200,
     "status": "needs_maths",
     "provider": "gemini",
-    "seconds": 1.5,
-    "answer": "If the disease affects 10% of people, the fraction of positive results that are true cases is calculated as 0.6786. Working (computed in Python): ill = population × disease_rate = 10000 × 0.1 = 1,000 people; healthy = population − ill = 10000 − 1000 = 9,000 people; true_positives = ill × true_positive_rate = 1000 × 0.95 = 950 people; false_positives = healthy × false_positive_rate = 9000 × 0.05 = 450 people; total_positive = true_positives + false_positives = 950 + 450 = 1,400 people; fraction = true_positives / total_positive = 950 / 1400 = 0.6786.",
+    "seconds": 1.7,
+    "answer": "In the medical-test example, if the disease affects 10% of people, out of 10,000 people, 1,000 are ill and 950 of them test positive; of the 9,000 healthy people, 450 also test positive. So of the 1,400 positive results, only 950—about 67.86%—are true cases. Working (computed in Python): ill_people = total_population × disease_prevalence = 10000 × 0.1 = 1,000 people; healthy_people = total_population × (1 − disease_prevalence) = 10000 × (1 − 0.1) = 9,000 people; true_positives = ill_people × true_positive_rate = 1000 × 0.95 = 950 people; false_positives = healthy_people × false_positive_rate = 9000 × 0.05 = 450 people; total_positive = true_positives + false_positives = 950 + 450 = 1,400 people; fraction = true_positives / total_positive = 950 / 1400 = 0.6786; fraction_percent = fraction × 100 = 0.6786 × 100 = 67.86 %.",
     "sources": [
       {
         "section": "2.2 Probability and Uncertainty",
@@ -396,8 +402,8 @@
     "http": 200,
     "status": "answered",
     "provider": "gemini",
-    "seconds": 1.4,
-    "answer": "No. Ridge regression shrinks all weights smoothly towards zero, but rarely sets any weight exactly to zero. Lasso is the method that sets weights exactly to zero.",
+    "seconds": 1.3,
+    "answer": "No. Ridge regression shrinks all weights smoothly towards zero, but rarely sets any weight exactly to zero. Lasso is the one that sets some weights exactly to zero.",
     "sources": [
       {
         "section": "3.5 Regularisation",
@@ -423,20 +429,14 @@
     "http": 200,
     "status": "answered",
     "provider": "gemini",
-    "seconds": 1.2,
-    "answer": "No. The book says that boosting mainly reduces bias, while bagging and random forests are the ones that mainly reduce variance.",
+    "seconds": 0.9,
+    "answer": "No. The book says that boosting mainly reduces bias, as shown in Table 7.2.1.",
     "sources": [
       {
         "section": "7.2 Ensemble Methods",
         "page": 35,
         "type": "table",
         "label": "Table 7.2.1"
-      },
-      {
-        "section": "7.2 Ensemble Methods",
-        "page": 35,
-        "type": "text",
-        "label": ""
       }
     ],
     "expected": "It doesn't. Boosting mainly reduces bias; bagging mainly reduces variance."
@@ -450,8 +450,8 @@
     "http": 200,
     "status": "answered",
     "provider": "gemini",
-    "seconds": 1.7,
-    "answer": "The polynomial kernel is the one that needs the degree setting to be tuned, as shown in Table 7.3.1.",
+    "seconds": 1.3,
+    "answer": "According to Table 7.3.1, the polynomial kernel needs the degree to be tuned.",
     "sources": [
       {
         "section": "7.3 Support Vector Machines",
@@ -471,8 +471,8 @@
     "http": 200,
     "status": "answered",
     "provider": "gemini",
-    "seconds": 1.3,
-    "answer": "According to the k-NN decision regions figure, k = 75 gives an almost straight diagonal line that cuts through the crescents and oversmooths.",
+    "seconds": 1.1,
+    "answer": "In Figure 6.1.1, the value of k that gives an almost straight boundary that oversmooths is k = 75.",
     "sources": [
       {
         "section": "6.1 k-Nearest Neighbours",
@@ -492,8 +492,8 @@
     "http": 200,
     "status": "needs_maths",
     "provider": "gemini",
-    "seconds": 1.4,
-    "answer": "The odds of default are multiplied by 3.32. Working (computed in Python): log_odds_change = weight × late_payments = 0.4 × 3 = 1.2 log-odds; factor = exp(log_odds_change) = exp(1.2) = 3.32.",
+    "seconds": 1.5,
+    "answer": "After 3 more late payments, the odds of default are multiplied by a factor of 3.32. Working (computed in Python): log_odds_change = weight × late_payments = 0.4 × 3 = 1.2 log-odds; odds_factor = exp(log_odds_change) = exp(1.2) = 3.32.",
     "sources": [
       {
         "section": "4.2 Training a Classifier",
@@ -513,8 +513,8 @@
     "http": 200,
     "status": "answered",
     "provider": "gemini",
-    "seconds": 1.4,
-    "answer": "As shown in the worked example on page 22, the softmax function converts scores of 2.0, 1.0, and 0.1 for a three-class model into probabilities of about 66%, 24%, and 10%. The first class (\"cat\", corresponding to the score 2.0) gets a probability of about 66%.",
+    "seconds": 1.1,
+    "answer": "The softmax function converts the scores to probabilities of about 66% for the first class (\"cat\"), 24% for the second class, and 10% for the third class.",
     "sources": [
       {
         "section": "4.3 More Than Two Classes",
@@ -548,7 +548,7 @@
     "http": 200,
     "status": "not_found",
     "provider": "gemini",
-    "seconds": 1.4,
+    "seconds": 5.7,
     "answer": "I don't know. The book does not cover this.",
     "sources": [],
     "expected": "The book mentions the perceptron but never says who invented it or when, so the answer is 'I don't know' with no sources."
@@ -576,8 +576,8 @@
     "http": 200,
     "status": "answered",
     "provider": "gemini",
-    "seconds": 0.9,
-    "answer": "According to Table A.1.1 in the algorithm selection guide, k-nearest neighbours and kernel SVM are slow to scale to big data.",
+    "seconds": 1.8,
+    "answer": "According to Table A.1.1 in the algorithm selection guide, the algorithms that are slow to scale to big data are k-nearest neighbours and kernel SVM.",
     "sources": [
       {
         "section": "A.1 Algorithm Selection Guide",
@@ -597,8 +597,8 @@
     "http": 200,
     "status": "answered",
     "provider": "gemini",
-    "seconds": 1.2,
-    "answer": "Based on Figure 7.1.1, starting at the root node 'Income above 40k?', the answer is yes. Moving to the next node 'Debt ratio above 0.45?', with a debt ratio of 0.5 the answer is yes, leading to the leaf 'Reject'. Therefore, the loan is not approved.",
+    "seconds": 1.3,
+    "answer": "According to the decision tree in Figure 7.1.1, for an applicant with income above 40k, the next question is whether the debt ratio is above 0.45. Since the debt ratio is 0.5 (which is above 0.45), the path leads to the leaf 'Reject'. Therefore, the loan is not approved.",
     "sources": [
       {
         "section": "7.1 Decision Trees",
@@ -618,15 +618,9 @@
     "http": 200,
     "status": "needs_maths",
     "provider": "gemini",
-    "seconds": 7.8,
-    "answer": "The predicted price is 179.5 thousand dollars (or $179,500). Working (computed in Python): price_thousands = 40 + 2.1 × area − 1.5 × age = 40 + 2.1 × 70 − 1.5 × 5 = 179.5 thousand dollars = $179,500.",
+    "seconds": 2.1,
+    "answer": "The predicted price of the house is 179.5 thousand dollars (or $179,500). Working (computed in Python): price_thousands = 40 + 2.1 × area − 1.5 × age = 40 + 2.1 × 70 − 1.5 × 5 = 179.5 thousand dollars = $179,500.",
     "sources": [
-      {
-        "section": "Chapter 3 Exercises",
-        "page": 19,
-        "type": "text",
-        "label": ""
-      },
       {
         "section": "3.2 Fitting by Least Squares",
         "page": 16,
@@ -645,8 +639,8 @@
     "http": 200,
     "status": "answered",
     "provider": "gemini",
-    "seconds": 1.2,
-    "answer": "No. Ridge regression shrinks all weights smoothly towards zero, but rarely sets any weight exactly to zero. Lasso is the one that sets weights exactly to zero.",
+    "seconds": 1.7,
+    "answer": "No. Ridge regression shrinks all weights smoothly towards zero, but rarely sets any weight exactly to zero; lasso is the one that sets some weights exactly to zero.",
     "sources": [
       {
         "section": "3.5 Regularisation",

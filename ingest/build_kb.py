@@ -24,6 +24,11 @@ MAX_WORDS = 250          # plain paragraphs in one section are joined up to this
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from textclean import search_form, normalise, join_lines, set_vocab  # noqa: E402
 
+# Marks sentences we wrote ourselves, so they are not mistaken for the book's words.
+ADDED_NOTE = "Added note (not printed in the book): "
+# The contents list uses this title. The timeline also holds a cut-off copy ending in "Further".
+APPENDIX_TITLE = "Appendix A Practical Guide and Further Reading"
+
 # Clean maths lines for the worked examples, written from the book's own numbers.
 EXAMPLE_MATHS = {
     "Worked Example: Reading a fitted model":
@@ -52,6 +57,20 @@ def section_of_label(num, toc, fallback):
     LaTeX may float them onto a page where the next section has started."""
     sec = ".".join(num.split(".")[:2])
     return f"{sec} {toc[sec]}" if sec in toc else fallback
+
+
+def contents_lines(timeline):
+    """One line per chapter, section and exercise list, with the first page it appears on."""
+    first_page = {}
+    for page, _y, _chapter, title in timeline:
+        if title == APPENDIX_TITLE.removesuffix(" Reading"):
+            continue
+        first_page.setdefault(title, page)
+    lines = []
+    for title, page in first_page.items():
+        indent = "" if title.startswith(("Chapter ", "Appendix ")) and not title.endswith(" Exercises") else "  "
+        lines.append(f"{indent}{title} (PDF page {page}, printed page {page - PAGE_OFFSET})")
+    return lines
 
 
 def make_search_text(*parts):
@@ -103,18 +122,12 @@ def main():
                       "Book title: Machine Learning Essentials: Theory, Algorithms, and Practice. "
                       "A compact first course covering the mathematics, the core algorithms, and the working habits "
                       "of modern machine learning. Niduslab Learning Series, First Edition, 2026. "
+                      + ADDED_NOTE +
                       "No individual author is named anywhere in the book; the preface is signed "
                       "\"Niduslab, December 2026\".",
                       1, [1], "Cover", "", title="Cover and book details",
                       fixed=True, extra_search="author who wrote publisher edition " + cover["text"]))
-    contents = []
-    for k, v in toc.items():
-        contents.append(("Chapter " + k if "." not in k else "  " + k) + " " + v)
-    app = [s for p, y, c, s in timeline if s.startswith("A.")]
-    app_title = next((c for p, y, c, s in timeline if c.startswith("Appendix")), "Appendix A")
-    contents.append(app_title)
-    contents += ["  " + s for s in dict.fromkeys(app)]
-    chunks.append(rec("book_contents", "text", "contents", "\n".join(contents), 3, [3, 4],
+    chunks.append(rec("book_contents", "text", "contents", "\n".join(contents_lines(timeline)), 3, [3, 4],
                       "Contents", "", title="Table of contents", fixed=True,
                       extra_search="chapters list topics covered"))
 
@@ -167,7 +180,7 @@ def main():
             slug = re.sub(r"[^a-z0-9]+", "_", u["title"].split(":", 1)[1].lower()).strip("_")
             content = u["title"] + ".\n" + u["text"][len(u["title"]):].strip()
             if u["title"] in EXAMPLE_MATHS:
-                content += "\n" + EXAMPLE_MATHS[u["title"]]
+                content += "\n" + ADDED_NOTE + EXAMPLE_MATHS[u["title"]]
             chunks.append(rec(f"ex_{slug}", "formula", "worked_example", content, page, pages,
                               u["section"], u["chapter"], book_label=u["title"], title=u["title"],
                               fixed=u["title"] in EXAMPLE_MATHS))

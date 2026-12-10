@@ -14,37 +14,37 @@
 
 | ID | Type | Result | Status | LLM | Seconds | Problems |
 |---|---|---|---|---|---|---|
-| T01 | text | pass | answered | gemini | 1.6 |  |
-| T02 | text | pass | answered | gemini | 4.1 |  |
-| T03 | text | pass | answered | gemini | 0.8 |  |
-| T04 | text | pass | answered | gemini | 0.9 |  |
+| T01 | text | pass | answered | gemini | 3.9 |  |
+| T02 | text | pass | answered | gemini | 1.7 |  |
+| T03 | text | pass | answered | gemini | 1.9 |  |
+| T04 | text | pass | answered | gemini | 1.3 |  |
 | T05 | text | pass | answered | gemini | 1.1 |  |
-| T06 | table | pass | answered | gemini | 1.0 |  |
-| T07 | table | pass | answered | gemini | 1.2 |  |
-| T08 | table | pass | answered | gemini | 0.8 |  |
-| T09 | table | pass | answered | gemini | 2.0 |  |
-| T10 | figure | pass | answered | gemini | 1.1 |  |
-| T11 | figure | pass | answered | gemini | 1.1 |  |
-| T12 | figure | pass | answered | gemini | 1.0 |  |
-| T13 | figure | pass | answered | gemini | 1.1 |  |
-| T14 | maths | pass | needs_maths | gemini | 4.6 |  |
-| T15 | maths | pass | needs_maths | gemini | 2.7 |  |
-| T16 | maths | pass | needs_maths | gemini | 1.5 |  |
+| T06 | table | pass | answered | gemini | 1.5 |  |
+| T07 | table | pass | answered | gemini | 1.5 |  |
+| T08 | table | pass | answered | gemini | 1.3 |  |
+| T09 | table | pass | answered | gemini | 1.0 |  |
+| T10 | figure | pass | answered | gemini | 1.5 |  |
+| T11 | figure | pass | answered | gemini | 1.6 |  |
+| T12 | figure | pass | answered | gemini | 1.4 |  |
+| T13 | figure | pass | answered | gemini | 0.9 |  |
+| T14 | maths | pass | needs_maths | gemini | 1.1 |  |
+| T15 | maths | pass | needs_maths | gemini | 1.3 |  |
+| T16 | maths | pass | needs_maths | gemini | 1.7 |  |
 | T17 | not-in-book | pass | gate | none | 0.0 |  |
 | T18 | not-in-book | pass | gate | none | 0.0 |  |
-| T19 | false-premise | pass | answered | gemini | 1.4 |  |
-| T20 | false-premise | pass | answered | gemini | 1.2 |  |
-| T21 | table | pass | answered | gemini | 1.7 |  |
-| T22 | figure | pass | answered | gemini | 1.3 |  |
-| T23 | maths | pass | needs_maths | gemini | 1.4 |  |
-| T24 | maths | pass | answered | gemini | 1.4 |  |
+| T19 | false-premise | pass | answered | gemini | 1.3 |  |
+| T20 | false-premise | pass | answered | gemini | 0.9 |  |
+| T21 | table | pass | answered | gemini | 1.3 |  |
+| T22 | figure | pass | answered | gemini | 1.1 |  |
+| T23 | maths | pass | needs_maths | gemini | 1.5 |  |
+| T24 | maths | pass | answered | gemini | 1.1 |  |
 | T25 | not-in-book | pass | gate | none | 0.0 |  |
-| T26 | not-in-book | pass | not_found | gemini | 1.4 |  |
+| T26 | not-in-book | pass | not_found | gemini | 5.7 |  |
 | T27 | not-in-book | pass | gate | none | 0.0 |  |
-| T28 | table | pass | answered | gemini | 0.9 |  |
-| T29 | figure | pass | answered | gemini | 1.2 |  |
-| T30 | maths | pass | needs_maths | gemini | 7.8 |  |
-| T31 | false-premise | pass | answered | gemini | 1.2 |  |
+| T28 | table | pass | answered | gemini | 1.8 |  |
+| T29 | figure | pass | answered | gemini | 1.3 |  |
+| T30 | maths | pass | needs_maths | gemini | 2.1 |  |
+| T31 | false-premise | pass | answered | gemini | 1.7 |  |
 
 Full answers and sources: `tests/eval_results.json`.
 

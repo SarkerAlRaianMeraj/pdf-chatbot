@@ -204,7 +204,7 @@ PDF page 8 · figure (figure) · 1.5 The Machine Learning Workflow · fixed by h
 ![Figure 1.5.1](../data/figures/fig_1.5.1.png)
 
 > Caption: The iterative machine learning workflow. The test set is used only once, after all tuning is complete.
-> What the figure shows: Flowchart of the iterative machine learning workflow, eight rounded boxes joined by arrows. Top row, left to right: 'Define problem' -> 'Collect & clean data' -> 'Engineer features' -> 'Train model'. An arrow goes down from 'Train model' to 'Evaluate on validation set'. Bottom row, right to left: 'Evaluate on validation set' -> 'Tune hyper-parameters' -> 'Final test set check' -> 'Deploy & monitor'. A curved arrow goes from 'Tune hyperparameters' back up to 'Train model' (the tuning loop). A dashed orange arrow labelled 'new data' goes from 'Deploy & monitor' back to 'Collect & clean data'. 'Deploy & monitor' is drawn in orange; the other boxes are blue. So the step right after 'Train model' is 'Evaluate on validation set', and the test set is checked only once, after tuning, just before deployment.
+> What the figure shows: Flowchart of the iterative machine learning workflow, eight rounded boxes joined by arrows. Top row, left to right: 'Define problem' -> 'Collect & clean data' -> 'Engineer features' -> 'Train model'. An arrow goes down from 'Train model' to 'Evaluate on validation set'. Bottom row, right to left: 'Evaluate on validation set' -> 'Tune hyperparameters' -> 'Final test set check' -> 'Deploy & monitor'. A curved arrow goes from 'Tune hyperparameters' back up to 'Train model' (the tuning loop). A dashed orange arrow labelled 'new data' goes from 'Deploy & monitor' back to 'Collect & clean data'. 'Deploy & monitor' is drawn in orange; the other boxes are blue. So the step right after 'Train model' is 'Evaluate on validation set', and the test set is checked only once, after tuning, just before deployment.
 
 ### [ ] Figure 2.2.1  ·  `fig_2.2.1`
 PDF page 12 · figure (figure) · 2.2 Probability and Uncertainty · fixed by hand
@@ -347,7 +347,7 @@ PDF page 45 · figure (figure) · 9.3 Dimensionality Reduction · fixed by hand
 ### [ ] Cover and book details  ·  `book_cover`
 PDF page 1 · text (book_info) · Cover · fixed by hand
 
-> Book title: Machine Learning Essentials: Theory, Algorithms, and Practice. A compact first course covering the mathematics, the core algorithms, and the working habits of modern machine learning. Niduslab Learning Series, First Edition, 2026. No individual author is named anywhere in the book; the preface is signed "Niduslab, December 2026".
+> Book title: Machine Learning Essentials: Theory, Algorithms, and Practice. A compact first course covering the mathematics, the core algorithms, and the working habits of modern machine learning. Niduslab Learning Series, First Edition, 2026. Added note (not printed in the book): No individual author is named anywhere in the book; the preface is signed "Niduslab, December 2026".
 
 ### [ ] txt_001  ·  `txt_001`
 PDF page 2 · text (paragraph) · Preface
@@ -365,57 +365,66 @@ PDF page 2 · text (paragraph) · Preface
 ### [ ] Table of contents  ·  `book_contents`
 PDF page 3, 4 · text (contents) · Contents · fixed by hand
 
-> Chapter 1 What Is Machine Learning?
->   1.1 Defining Machine Learning
->   1.2 Data, Features and Targets
->   1.3 Types of Learning
->   1.4 Learning and Generalisation
->   1.5 The Machine Learning Workflow
->   1.6 Parameters and Hyperparameters
-> Chapter 2 Foundations: Data, Probability and Optimisation
->   2.1 Representing Data
->   2.2 Probability and Uncertainty
->   2.3 Optimisation
-> Chapter 3 Linear Models for Regression
->   3.1 The Linear Model
->   3.2 Fitting by Least Squares
->   3.3 Flexibility, Underfitting and Overfitting
->   3.4 The Bias–Variance Trade-off
->   3.5 Regularisation
->   3.6 Measuring Regression Quality
-> Chapter 4 Linear Models for Classification
->   4.1 Logistic Regression
->   4.2 Training a Classifier
->   4.3 More Than Two Classes
->   4.4 Generative and Discriminative Approaches
-> Chapter 5 Model Evaluation and Selection
->   5.1 Splitting the Data
->   5.2 Cross-Validation
->   5.3 Measuring Classification Performance
->   5.4 Choosing Hyperparameters
->   5.5 Diagnosing Problems
-> Chapter 6 Nearest Neighbours and Naïve Bayes
->   6.1 k-Nearest Neighbours
->   6.2 Naïve Bayes
-> Chapter 7 Trees, Ensembles and Support Vector Machines
->   7.1 Decision Trees
->   7.2 Ensemble Methods
->   7.3 Support Vector Machines
-> Chapter 8 Neural Networks
->   8.1 From Neurons to Networks
->   8.2 Activation Functions
->   8.3 How Networks Learn
->   8.4 Training Networks Well
->   8.5 Specialised Architectures
-> Chapter 9 Unsupervised Learning
->   9.1 Clustering
->   9.2 Gaussian Mixture Models
->   9.3 Dimensionality Reduction
-> Appendix A Practical Guide and Further
->   A.1 Algorithm Selection Guide
->   A.2 Project Checklist
->   A.3 Responsible Machine Learning
->   A.4 Further Reading
+> Chapter 1 What Is Machine Learning? (PDF page 5, printed page 1)
+>   1.1 Defining Machine Learning (PDF page 5, printed page 1)
+>   1.2 Data, Features and Targets (PDF page 5, printed page 1)
+>   1.3 Types of Learning (PDF page 6, printed page 2)
+>   1.4 Learning and Generalisation (PDF page 7, printed page 3)
+>   1.5 The Machine Learning Workflow (PDF page 7, printed page 3)
+>   1.6 Parameters and Hyperparameters (PDF page 8, printed page 4)
+>   Chapter 1 Exercises (PDF page 9, printed page 5)
+> Chapter 2 Foundations: Data, Probability and Optimisation (PDF page 10, printed page 6)
+>   2.1 Representing Data (PDF page 10, printed page 6)
+>   2.2 Probability and Uncertainty (PDF page 11, printed page 7)
+>   2.3 Optimisation (PDF page 12, printed page 8)
+>   Chapter 2 Exercises (PDF page 14, printed page 10)
+> Chapter 3 Linear Models for Regression (PDF page 15, printed page 11)
+>   3.1 The Linear Model (PDF page 15, printed page 11)
+>   3.2 Fitting by Least Squares (PDF page 15, printed page 11)
+>   3.3 Flexibility, Underfitting and Overfitting (PDF page 16, printed page 12)
+>   3.4 The Bias–Variance Trade-off (PDF page 17, printed page 13)
+>   3.5 Regularisation (PDF page 17, printed page 13)
+>   3.6 Measuring Regression Quality (PDF page 18, printed page 14)
+>   Chapter 3 Exercises (PDF page 19, printed page 15)
+> Chapter 4 Linear Models for Classification (PDF page 20, printed page 16)
+>   4.1 Logistic Regression (PDF page 20, printed page 16)
+>   4.2 Training a Classifier (PDF page 21, printed page 17)
+>   4.3 More Than Two Classes (PDF page 21, printed page 17)
+>   4.4 Generative and Discriminative Approaches (PDF page 22, printed page 18)
+>   Chapter 4 Exercises (PDF page 23, printed page 19)
+> Chapter 5 Model Evaluation and Selection (PDF page 24, printed page 20)
+>   5.1 Splitting the Data (PDF page 24, printed page 20)
+>   5.2 Cross-Validation (PDF page 24, printed page 20)
+>   5.3 Measuring Classification Performance (PDF page 25, printed page 21)
+>   5.4 Choosing Hyperparameters (PDF page 26, printed page 22)
+>   5.5 Diagnosing Problems (PDF page 27, printed page 23)
+>   Chapter 5 Exercises (PDF page 28, printed page 24)
+> Chapter 6 Nearest Neighbours and Naïve Bayes (PDF page 29, printed page 25)
+>   6.1 k-Nearest Neighbours (PDF page 29, printed page 25)
+>   6.2 Naïve Bayes (PDF page 30, printed page 26)
+>   Chapter 6 Exercises (PDF page 32, printed page 28)
+> Chapter 7 Trees, Ensembles and Support Vector Machines (PDF page 33, printed page 29)
+>   7.1 Decision Trees (PDF page 33, printed page 29)
+>   7.2 Ensemble Methods (PDF page 34, printed page 30)
+>   7.3 Support Vector Machines (PDF page 35, printed page 31)
+>   Chapter 7 Exercises (PDF page 37, printed page 33)
+> Chapter 8 Neural Networks (PDF page 38, printed page 34)
+>   8.1 From Neurons to Networks (PDF page 38, printed page 34)
+>   8.2 Activation Functions (PDF page 39, printed page 35)
+>   8.3 How Networks Learn (PDF page 40, printed page 36)
+>   8.4 Training Networks Well (PDF page 40, printed page 36)
+>   8.5 Specialised Architectures (PDF page 41, printed page 37)
+>   Chapter 8 Exercises (PDF page 42, printed page 38)
+> Chapter 9 Unsupervised Learning (PDF page 43, printed page 39)
+>   9.1 Clustering (PDF page 43, printed page 39)
+>   9.2 Gaussian Mixture Models (PDF page 44, printed page 40)
+>   9.3 Dimensionality Reduction (PDF page 44, printed page 40)
+>   Chapter 9 Exercises (PDF page 46, printed page 42)
+> Appendix A Practical Guide and Further Reading (PDF page 47, printed page 43)
+>   A.1 Algorithm Selection Guide (PDF page 47, printed page 43)
+>   A.2 Project Checklist (PDF page 47, printed page 43)
+>   A.3 Responsible Machine Learning (PDF page 48, printed page 44)
+>   A.4 Further Reading (PDF page 48, printed page 44)
 
 ### [ ] txt_003  ·  `txt_003`
 PDF page 5 · text (paragraph) · Chapter 1 What Is Machine Learning?
@@ -640,7 +649,7 @@ PDF page 11 · formula (worked_example) · 2.2 Probability and Uncertainty · fi
 
 > Worked Example: A medical test.
 > A disease affects 1% of a population. A test detects it in 95% of people who have it, but also wrongly signals it in 5% of people who do not. Out of 10,000 people, about 100 are ill and 95 of them test positive; of the 9,900 healthy people, about 495 also test positive. So of the 590 positive results, only 95—about 16%—are true cases. Even a “95% accurate” test is mostly wrong when the condition is rare, because the prior matters.
-> Calculation: 10,000 people; 100 ill, 95 test positive; 9,900 healthy, 495 test positive. P(ill | positive) = 95 / (95 + 495) = 95 / 590 ≈ 16%.
+> Added note (not printed in the book): Calculation: 10,000 people; 100 ill, 95 test positive; 9,900 healthy, 495 test positive. P(ill | positive) = 95 / (95 + 495) = 95 / 590 ≈ 16%.
 
 ### [ ] Expected value  ·  `term_expected_value`
 PDF page 11 · text (term) · 2.2 Probability and Uncertainty
@@ -775,7 +784,7 @@ PDF page 16 · formula (worked_example) · 3.2 Fitting by Least Squares · fixed
 
 > Worked Example: Reading a fitted model.
 > A model for house prices (in thousands of dollars) is fitted on area and age. It learns an intercept of 40, a weight of 2.1 on area in square metres, and a weight of −1.5 on age in years. A 100 m² house aged 20 years is therefore predicted at 40 + 210 −30 = 220 thousand dollars. Each extra square metre adds about $2,100 to the prediction; each additional year of age subtracts about $1,500. If the house actually sold for 235, the residual is +15.
-> Model (price in thousands of dollars): price = 40 + 2.1 × area (m²) − 1.5 × age (years). Check: 40 + 2.1 × 100 − 1.5 × 20 = 40 + 210 − 30 = 220. Residual = actual − predicted = 235 − 220 = +15.
+> Added note (not printed in the book): Model (price in thousands of dollars): price = 40 + 2.1 × area (m²) − 1.5 × age (years). Check: 40 + 2.1 × 100 − 1.5 × 20 = 40 + 210 − 30 = 220. Residual = actual − predicted = 235 − 220 = +15.
 
 ### [ ] Noise  ·  `term_noise`
 PDF page 16 · text (term) · 3.2 Fitting by Least Squares
@@ -1079,7 +1088,7 @@ PDF page 26 · formula (worked_example) · 5.3 Measuring Classification Performa
 
 > Worked Example: Why accuracy can mislead.
 > A fraud detector is tested on 10,000 transactions, 100 of which are fraudulent. It flags 120 transactions, 80 of them truly fraudulent. Accuracy is 99.4%, precision is 67% (80 of 120 alarms are real), recall is 80% (80 of 100 frauds caught), and F1 is about 73%. A useless model that never flags anything would still score 99.0% accuracy—but 0% recall. On imbalanced data, always report precision and recall.
-> Calculation: TP = 80, FP = 40, FN = 20, TN = 9,860. Accuracy = (80 + 9,860) / 10,000 = 99.4%. Precision = 80 / 120 ≈ 67%. Recall = 80 / 100 = 80%. F1 = harmonic mean of precision and recall ≈ 73%. Never-flag model: accuracy = 9,900 / 10,000 = 99.0%, recall = 0%.
+> Added note (not printed in the book): Calculation: TP = 80, FP = 40, FN = 20, TN = 9,860. Accuracy = (80 + 9,860) / 10,000 = 99.4%. Precision = 80 / 120 ≈ 67%. Recall = 80 / 100 = 80%. F1 = harmonic mean of precision and recall ≈ 73%. Never-flag model: accuracy = 9,900 / 10,000 = 99.0%, recall = 0%.
 
 ### [ ] Definition 5.3.4  ·  `def_5.3.4`
 PDF page 26 · text (definition) · 5.3 Measuring Classification Performance
