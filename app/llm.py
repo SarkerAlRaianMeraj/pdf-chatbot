@@ -10,6 +10,7 @@ Rules (DESIGN.md section 6.4):
 import json
 import logging
 import re
+import threading
 import time
 
 from app import config
@@ -79,6 +80,27 @@ def _status_code(err):
     return None
 
 
+# ---------------------------------------------------------------- token counting
+
+_usage = threading.local()      # one count per request thread
+
+
+def reset_usage():
+    _usage.tokens_in, _usage.tokens_out = 0, 0
+
+
+def get_usage():
+    """(tokens in, tokens out) since reset_usage(), counting retries too."""
+    return getattr(_usage, "tokens_in", 0), getattr(_usage, "tokens_out", 0)
+
+
+def add_usage(tokens_in, tokens_out):
+    """Providers may leave a count empty (None); that counts as 0."""
+    before_in, before_out = get_usage()
+    _usage.tokens_in = before_in + (tokens_in or 0)
+    _usage.tokens_out = before_out + (tokens_out or 0)
+
+
 # ---------------------------------------------------------------- providers
 
 class GeminiProvider:
@@ -97,6 +119,9 @@ class GeminiProvider:
             model=self.model, contents=user,
             config=self.types.GenerateContentConfig(system_instruction=system, temperature=0,
                                                     response_mime_type="application/json"))
+        u = r.usage_metadata
+        if u:       # thinking tokens are part of the output
+            add_usage(u.prompt_token_count, (u.candidates_token_count or 0) + (u.thoughts_token_count or 0))
         return r.text
 
 
@@ -112,6 +137,8 @@ class GroqProvider:
         r = self.client.chat.completions.create(
             model=self.model, temperature=0, response_format={"type": "json_object"},
             messages=[{"role": "system", "content": system}, {"role": "user", "content": user}])
+        if r.usage:
+            add_usage(r.usage.prompt_tokens, r.usage.completion_tokens)
         return r.choices[0].message.content
 
 

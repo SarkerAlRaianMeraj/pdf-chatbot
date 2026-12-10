@@ -7,7 +7,7 @@ from fastapi.testclient import TestClient
 
 from app import answer as answer_mod
 from app.answer import Answerer, I_DONT_KNOW
-from app.llm import LLMBadOutput, LLMClient, LLMUnavailable, parse_json
+from app.llm import LLMBadOutput, LLMClient, LLMUnavailable, add_usage, parse_json
 from app.main import app
 from app.search import Hit, SearchResult
 
@@ -110,7 +110,7 @@ def test_missing_input_is_asked_for():
                    "maths": {"inputs": {"area": 70}, "steps": [], "missing_inputs": ["age of the house"]}})
     with client_with(llm=llm) as c:
         body = c.post("/ask", json={"question": "Price of a 70 m² house?"}).json()
-    assert "age of the house" in body["answer"] and "{price}" not in body["answer"]
+    assert body["answer"] == "To calculate this I need: age of the house. Please add it to the question."
 
 
 def test_bad_formula_gives_clear_message_not_500():
@@ -281,3 +281,34 @@ def test_rest_seconds_reads_both_providers():
     assert _rest_seconds(Exception("Please try again in 850ms.")) == 0.85
     assert _rest_seconds(Exception("Please try again in 1h2m3s.")) == 3723
     assert _rest_seconds(Exception("quota exceeded")) == 60.0
+
+
+# ---------------------------------------------------------------- web page and tracking
+
+def test_web_page_and_figure_images_are_served():
+    with client_with() as c:
+        page = c.get("/")
+        image = c.get("/figures/fig_7.1.1.png")
+        missing = c.get("/figures/nope.png")
+    assert page.status_code == 200 and "<form" in page.text
+    assert image.status_code == 200 and image.headers["content-type"] == "image/png"
+    assert missing.status_code == 404
+
+
+def test_time_and_tokens_are_tracked():
+    class CountingLLM(FakeLLM):
+        def ask_json(self, system, user):
+            add_usage(1000, 50)
+            return super().ask_json(system, user)
+
+    llm = CountingLLM({"status": "answered", "answer": "Lasso.", "used_chunk_ids": ["tbl_3.5.1"]})
+    with client_with(llm=llm) as c:
+        assert c.get("/stats").json()["questions"] == 0
+        first = c.post("/ask", json={"question": "q?"})
+        second = c.post("/ask", json={"question": "q?"})
+        totals = c.get("/stats").json()
+    # Each request counts only its own tokens; /stats adds them up.
+    assert first.headers["X-Tokens-In"] == second.headers["X-Tokens-In"] == "1000"
+    assert first.headers["X-Tokens-Out"] == "50" and float(first.headers["X-Time-Seconds"]) >= 0
+    assert (totals["questions"], totals["tokens_in"], totals["tokens_out"]) == (2, 2000, 100)
+    assert set(first.json()) == {"answer", "sources"}

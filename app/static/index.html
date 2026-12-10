@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine Learning Essentials chatbot</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.55 system-ui, "Segoe UI", sans-serif; background: #f5f6f8; color: #1c2330; }
+  main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  .muted { color: #5d6675; font-size: .9rem; }
+  form { display: flex; gap: 8px; margin: 20px 0 10px; }
+  input { flex: 1; min-width: 0; padding: 11px 14px; font: inherit; border: 1px solid #c3c9d4; border-radius: 8px; }
+  button { font: inherit; cursor: pointer; border-radius: 8px; }
+  #ask { padding: 11px 24px; border: 0; background: #4b2fa8; color: #fff; }
+  #ask:disabled { opacity: .6; cursor: wait; }
+  .examples { display: flex; flex-wrap: wrap; gap: 8px; }
+  .examples button { padding: 6px 12px; font-size: .88rem; background: #fff; border: 1px solid #c3c9d4; color: #1c2330; }
+  #status { margin: 20px 0 0; }
+  #status.error { color: #a4161a; }
+  #result { display: grid; gap: 16px; margin-top: 20px; align-items: start; }
+  #result.with-images { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .card { background: #fff; border: 1px solid #dfe3ea; border-radius: 10px; padding: 18px; }
+  .card h2 { font-size: .95rem; margin: 0 0 8px; }
+  #answer { margin: 0 0 16px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  #sources { margin: 0; padding-left: 20px; }
+  #usage { margin: 14px 0 0; border-top: 1px solid #eceef2; padding-top: 10px; }
+  figure { margin: 0 0 14px; }
+  figure:last-child { margin-bottom: 0; }
+  figure button { display: block; width: 100%; padding: 0; border: 1px solid #dfe3ea; background: #fff; cursor: zoom-in; }
+  figure img { display: block; width: 100%; height: auto; }
+  figcaption { margin-top: 4px; }
+  dialog { border: 0; border-radius: 10px; padding: 8px; max-width: 95vw; max-height: 95vh; cursor: zoom-out; }
+  dialog img { display: block; max-width: calc(95vw - 16px); max-height: calc(95vh - 16px); }
+  dialog::backdrop { background: rgba(0, 0, 0, .7); }
+  #totals { margin-top: 28px; }
+  [hidden] { display: none !important; }
+  @media (max-width: 760px) { #result.with-images { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Machine Learning Essentials chatbot</h1>
+  <div class="muted">Answers come only from the book, with the section and page.</div>
+
+  <form id="form">
+    <input id="question" maxlength="1000" placeholder="Ask a question about the book" aria-label="Question" autocomplete="off">
+    <button id="ask" type="submit">Ask</button>
+  </form>
+  <div class="examples">
+    <button type="button" data-q="Which algorithms are slow to scale to big data?">Table question</button>
+    <button type="button" data-q="Loan tree: income above 40k, debt ratio 0.5. Approve?">Figure question</button>
+    <button type="button" data-q="House-price model: 70 m², 5 years old. Price?">Maths question</button>
+    <button type="button" data-q="Does ridge regression set weights to exactly zero?">False-premise question</button>
+  </div>
+
+  <div id="status" role="status" hidden></div>
+
+  <div id="result" hidden>
+    <section class="card">
+      <h2>Answer</h2>
+      <p id="answer"></p>
+      <h2 id="sources-title">Sources</h2>
+      <ul id="sources"></ul>
+      <div id="usage" class="muted"></div>
+    </section>
+    <section class="card" id="images"></section>
+  </div>
+
+  <div id="totals" class="muted"></div>
+</main>
+
+<dialog id="zoom"><img alt=""></dialog>
+
+<script>
+const $ = (id) => document.getElementById(id);
+
+// "Figure 7.1.1" -> /figures/fig_7.1.1.png, "Table A.1.1" -> /figures/table_A.1.1.png
+function imageFor(label) {
+  const m = /^(Figure|Table) ([A-Z0-9]+(?:\.\d+)+)$/.exec(label || "");
+  return m ? `/figures/${m[1] === "Figure" ? "fig" : "table"}_${m[2]}.png` : null;
+}
+
+function element(tag, text) {
+  const e = document.createElement(tag);
+  if (text) e.textContent = text;
+  return e;
+}
+
+function showStatus(text, isError) {
+  $("status").textContent = text;
+  $("status").className = isError ? "error" : "muted";
+  $("status").hidden = !text;
+}
+
+function show(body, headers) {
+  $("answer").textContent = body.answer;
+
+  // The API gives the PDF page. The number printed on the book's page is 4 lower
+  // (the first 4 PDF pages are front matter and have no such number).
+  const pages = (p) => `PDF page ${p}` + (p > 4 ? ` (book page ${p - 4})` : "");
+  $("sources").replaceChildren(...body.sources.map((s) =>
+    element("li", `${s.label ? s.label + ", " : ""}section ${s.section}, ${pages(s.page)}`)));
+  $("sources-title").hidden = body.sources.length === 0;
+
+  const labels = [...new Set(body.sources.map((s) => s.label).filter(imageFor))];
+  $("images").replaceChildren(...labels.map((label) => {
+    const figure = element("figure");
+    const button = element("button");
+    button.type = "button";
+    const img = element("img");
+    img.src = imageFor(label);
+    img.alt = label + " from the book";
+    button.append(img);
+    button.onclick = () => {
+      $("zoom").firstElementChild.src = img.src;
+      $("zoom").firstElementChild.alt = img.alt;
+      $("zoom").showModal();
+    };
+    const caption = element("figcaption", label + " (click to enlarge)");
+    caption.className = "muted";
+    figure.append(button, caption);
+    return figure;
+  }));
+  $("images").hidden = labels.length === 0;
+  $("result").classList.toggle("with-images", labels.length > 0);
+
+  const provider = headers.get("X-LLM-Provider");
+  const model = !provider || provider === "none" ? "no model needed" : "model: " + provider;
+  const tokensIn = Number(headers.get("X-Tokens-In") || 0);
+  const tokensOut = Number(headers.get("X-Tokens-Out") || 0);
+  $("usage").textContent = `Time: ${headers.get("X-Time-Seconds")} s · ${model} · ` +
+    `tokens: ${tokensIn.toLocaleString("en-US")} in, ${tokensOut.toLocaleString("en-US")} out · cost: $0 (free plan)`;
+  $("result").hidden = false;
+}
+
+async function updateTotals() {
+  try {
+    const r = await fetch("/stats");
+    if (!r.ok) return;
+    const s = await r.json();
+    $("totals").textContent = s.questions === 0 ? "" :
+      `Since the server started: ${s.questions} question${s.questions === 1 ? "" : "s"} · ` +
+      `average time ${s.average_seconds} s · ` +
+      `${(s.tokens_in + s.tokens_out).toLocaleString("en-US")} tokens`;
+  } catch { /* the totals are extra; the answer matters more */ }
+}
+
+async function ask(question) {
+  if (!question.trim()) return showStatus("Please type a question.", true);
+  $("ask").disabled = true;
+  $("result").hidden = true;
+  showStatus("Searching the book…", false);
+  try {
+    const r = await fetch("/ask", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question }),
+    });
+    const body = await r.json();
+    if (!r.ok) return showStatus(typeof body.detail === "string" ? body.detail : "The request failed.", true);
+    showStatus("", false);
+    show(body, r.headers);
+    updateTotals();
+  } catch {
+    showStatus("Could not reach the server. Is it still running?", true);
+  } finally {
+    $("ask").disabled = false;
+  }
+}
+
+$("form").onsubmit = (e) => { e.preventDefault(); ask($("question").value); };
+document.querySelectorAll("[data-q]").forEach((b) => {
+  b.onclick = () => {
+    if ($("ask").disabled) return;
+    $("question").value = b.dataset.q;
+    ask(b.dataset.q);
+  };
+});
+$("zoom").onclick = () => $("zoom").close();
+updateTotals();
+</script>
+</body>
+</html>
