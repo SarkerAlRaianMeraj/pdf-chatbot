@@ -20,6 +20,7 @@ I built the project in stages and used AI as a helper in each one:
 | Claude (chat) | Planning, design and reading the textbook |
 | Claude Code (VS Code) | Helping write and debug the code |
 | Claude vision | Writing the 18 figure descriptions, once. I checked them against the pictures. |
+| Claude Code, edge-tts and Manim | Making the demo video. The voice is AI-generated. |
 
 Gemini (`gemini-3.5-flash-lite`) and Groq are the chatbot's own LLMs, not tools I built it with.
 
