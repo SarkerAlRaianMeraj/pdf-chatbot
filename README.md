@@ -10,7 +10,7 @@ Built with Python and FastAPI.
 - [TEST_REPORT.md](TEST_REPORT.md)
 - [AI_USAGE.md](AI_USAGE.md)
 
-Video: (link coming)
+Video: [demo on YouTube](https://youtu.be/JrfeCdOKOYY)
 
 ## How to run
 
